@@ -144,8 +144,8 @@ export const EnquiryPage: React.FC<EnquiryPageProps> = ({
                   key={item.key}
                   className="p-5 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div className="min-w-0">
                       <h3 className="font-headline text-title-lg text-light-on-surface">
                         {item.name}
                       </h3>
@@ -158,18 +158,18 @@ export const EnquiryPage: React.FC<EnquiryPageProps> = ({
                         type="button"
                         onClick={() => onUpdateQty(item.key, -1)}
                         aria-label={`Decrease quantity of ${item.name}`}
-                        className="w-8 h-8 rounded border border-light-outline-variant hover:border-light-primary flex items-center justify-center"
+                        className="w-10 h-10 sm:w-9 sm:h-9 rounded border border-light-outline-variant hover:border-light-primary flex items-center justify-center"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
-                      <span className="font-body text-body-md tabular-nums px-1 min-w-[20px] text-center">
+                      <span className="font-body text-body-md tabular-nums px-1 min-w-[24px] text-center">
                         {item.qty}
                       </span>
                       <button
                         type="button"
                         onClick={() => onUpdateQty(item.key, 1)}
                         aria-label={`Increase quantity of ${item.name}`}
-                        className="w-8 h-8 rounded border border-light-outline-variant hover:border-light-primary flex items-center justify-center"
+                        className="w-10 h-10 sm:w-9 sm:h-9 rounded border border-light-outline-variant hover:border-light-primary flex items-center justify-center"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -177,7 +177,7 @@ export const EnquiryPage: React.FC<EnquiryPageProps> = ({
                         type="button"
                         onClick={() => onRemoveItem(item.key)}
                         aria-label={`Remove ${item.name}`}
-                        className="w-8 h-8 rounded text-light-on-surface-variant hover:text-error flex items-center justify-center ml-1"
+                        className="w-10 h-10 sm:w-9 sm:h-9 rounded text-light-on-surface-variant hover:text-error flex items-center justify-center ml-1"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -189,7 +189,7 @@ export const EnquiryPage: React.FC<EnquiryPageProps> = ({
                     onChange={(e) => onUpdateNote(item.key, e.target.value)}
                     placeholder="Add note for this item..."
                     aria-label={`Note for ${item.name}`}
-                    className="w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant text-body-sm focus:border-light-primary focus:outline-none"
+                    className="w-full min-h-[44px] px-3 py-2 rounded bg-light-surface border border-light-outline-variant text-base sm:text-body-sm focus:border-light-primary focus:outline-none"
                   />
                 </div>
               ))}
@@ -222,7 +222,7 @@ export const EnquiryPage: React.FC<EnquiryPageProps> = ({
         {/* Consolidated Enquiry Form */}
         <div
           id="enquiry-form"
-          className="scroll-mt-24 lg:col-span-5 bg-light-surface-container-low border border-light-outline-variant rounded p-6 md:p-8"
+          className="scroll-mt-24 lg:col-span-5 min-w-0 bg-light-surface-container-low border border-light-outline-variant rounded p-5 sm:p-6 md:p-8"
         >
           {confirmation ? (
             <div className="flex flex-col gap-3 text-center py-6">
@@ -259,7 +259,7 @@ export const EnquiryPage: React.FC<EnquiryPageProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your full name"
-                  className="px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                  className="min-h-[44px] px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                 />
               </label>
               <label className="flex flex-col gap-1">
@@ -272,7 +272,7 @@ export const EnquiryPage: React.FC<EnquiryPageProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                  className="min-h-[44px] px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                 />
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -286,7 +286,7 @@ export const EnquiryPage: React.FC<EnquiryPageProps> = ({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+1 555 0140"
-                    className="px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                    className="min-h-[44px] px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                   />
                 </label>
                 <label className="flex flex-col gap-1">
@@ -299,7 +299,7 @@ export const EnquiryPage: React.FC<EnquiryPageProps> = ({
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="City"
-                    className="px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                    className="min-h-[44px] px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                   />
                 </label>
               </div>
@@ -310,7 +310,7 @@ export const EnquiryPage: React.FC<EnquiryPageProps> = ({
                 <select
                   value={type}
                   onChange={(e) => setType(e.target.value)}
-                  className="px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                  className="min-h-[44px] px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                 >
                   {ENQUIRY_TYPES.map((t) => (
                     <option key={t} value={t}>
@@ -328,12 +328,12 @@ export const EnquiryPage: React.FC<EnquiryPageProps> = ({
                   value={req}
                   onChange={(e) => setReq(e.target.value)}
                   placeholder="Light exposure, preferred planter finishes, delivery timeline..."
-                  className="px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                  className="px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                 />
               </label>
               <button
                 type="submit"
-                className="w-full py-3.5 px-6 rounded bg-light-primary text-light-on-primary font-label text-label-lg uppercase hover:bg-charcoal transition-colors"
+                className="w-full min-h-[48px] py-3.5 px-6 rounded bg-light-primary text-light-on-primary font-label text-label-lg uppercase hover:bg-charcoal transition-colors"
               >
                 Send Enquiry to Botanical Team
               </button>
@@ -342,7 +342,7 @@ export const EnquiryPage: React.FC<EnquiryPageProps> = ({
         </div>
       </div>
 
-      <div className="mt-16 -mx-5 md:-mx-8">
+      <div className="mt-16 border-x border-b border-light-outline-variant rounded overflow-hidden">
         <FaqSection
           faqs={ENQUIRY_FAQS}
           sectionId="enquiry-faq"
@@ -361,7 +361,7 @@ export const EnquiryPage: React.FC<EnquiryPageProps> = ({
               <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
             </a>
           }
-          className="border-b border-light-outline-variant"
+          className="rounded-none"
         />
       </div>
     </main>

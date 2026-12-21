@@ -62,6 +62,9 @@ export const JournalPage: React.FC<JournalPageProps> = ({
           <SafeImage
             src={IMAGES.journalWatering}
             alt="Brushed solid brass watering can nourishing an indoor plant in a warm unglazed terracotta planter under soft daylight"
+            width={800}
+            height={600}
+            priority
             className="w-full h-full object-cover"
           />
         </div>
@@ -88,7 +91,9 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                 src={article.img}
                 alt={article.alt}
                 fallbackLabel={article.title}
-                className="w-full h-full object-cover transition-transform duration-500 ease-image-hover group-hover:scale-105"
+                width={800}
+                height={600}
+                className="w-full h-full object-cover transition-transform duration-300 ease-image-hover group-hover:scale-105"
               />
             </a>
             <div className="p-6 flex flex-col gap-3 flex-1 justify-between">
@@ -118,7 +123,7 @@ export const JournalPage: React.FC<JournalPageProps> = ({
                   e.preventDefault();
                   onNavigateArticle(article.slug);
                 }}
-                className="self-start font-label text-label-md uppercase text-light-primary hover:underline underline-offset-4 pt-2"
+                className="self-start inline-flex items-center min-h-[40px] font-label text-label-md uppercase text-light-primary hover:underline underline-offset-4 pt-1"
               >
                 Read Guide
               </a>

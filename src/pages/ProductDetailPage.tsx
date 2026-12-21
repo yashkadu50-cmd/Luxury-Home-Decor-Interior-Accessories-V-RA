@@ -181,7 +181,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     <main className="flex-1 max-w-7xl mx-auto w-full px-5 md:px-8 py-8 md:py-14">
       {/* Breadcrumb & Back to Collection */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-light-outline-variant mb-10">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-body-sm">
+        <nav aria-label="Breadcrumb" className="min-w-0 flex flex-wrap items-center gap-1.5 text-body-sm">
           <a
             href={getRouteHref('home')}
             onClick={(e) => {
@@ -227,9 +227,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               : getCatalogueHref(product.cat)
           }
           onClick={handleBackToCollection}
-          className="self-start sm:self-auto inline-flex items-center gap-2 font-label text-label-sm uppercase text-light-primary hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+          className="self-start sm:self-auto max-w-full inline-flex items-center gap-2 font-label text-label-sm uppercase text-light-primary hover:underline underline-offset-4"
         >
-          <ArrowLeft className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+          <ArrowLeft className="w-4 h-4 shrink-0" strokeWidth={1.6} aria-hidden="true" />
           <span>
             {activeCollection ? `Back to ${activeCollection.title}` : `Back to ${product.cat}`}
           </span>
@@ -245,6 +245,9 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               src={currentImage.src}
               alt={currentImage.alt}
               fallbackLabel={product.name}
+              width={800}
+              height={1000}
+              priority
               className="w-full h-full object-cover"
             />
             {showPetBadge && (
@@ -275,6 +278,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                       src={img.src}
                       alt={img.alt}
                       fallbackLabel={img.label}
+                      width={320}
+                      height={240}
                       className="w-full h-full object-cover"
                     />
                   </button>
@@ -304,7 +309,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 aria-label={
                   saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`
                 }
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-light-outline-variant hover:border-light-primary text-light-on-surface transition-colors"
+                className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-light-outline-variant hover:border-light-primary text-light-on-surface transition-colors shrink-0"
               >
                 <Heart
                   className={`w-4 h-4 ${saved ? 'fill-light-primary text-light-primary' : ''}`}
@@ -368,36 +373,36 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           </div>
 
           {/* Care & Environment Specs */}
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-body-sm">
-            <div>
+          <dl className="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-4 text-body-sm min-w-0">
+            <div className="min-w-0">
               <dt className="font-label text-label-sm uppercase text-light-on-surface-variant">
                 Lighting
               </dt>
-              <dd className="font-body text-body-md text-light-on-surface mt-0.5">
+              <dd className="font-body text-body-md text-light-on-surface mt-0.5 break-words">
                 {product.light}
               </dd>
             </div>
-            <div>
+            <div className="min-w-0">
               <dt className="font-label text-label-sm uppercase text-light-on-surface-variant">
                 Watering
               </dt>
-              <dd className="font-body text-body-md text-light-on-surface mt-0.5">
+              <dd className="font-body text-body-md text-light-on-surface mt-0.5 break-words">
                 {product.water}
               </dd>
             </div>
-            <div>
+            <div className="min-w-0">
               <dt className="font-label text-label-sm uppercase text-light-on-surface-variant">
                 Maintenance
               </dt>
-              <dd className="font-body text-body-md text-light-on-surface mt-0.5">
+              <dd className="font-body text-body-md text-light-on-surface mt-0.5 break-words">
                 {product.care} care
               </dd>
             </div>
-            <div>
+            <div className="min-w-0">
               <dt className="font-label text-label-sm uppercase text-light-on-surface-variant">
                 Pet Safety
               </dt>
-              <dd className="font-body text-body-md text-light-on-surface mt-0.5">
+              <dd className="font-body text-body-md text-light-on-surface mt-0.5 break-words">
                 {product.petSafe ? 'Verified Pet-Friendly' : 'Keep out of reach'}
               </dd>
             </div>
@@ -437,7 +442,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Preferred finish, colour, size, or room lighting..."
-                className="w-full px-4 py-3 rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                className="w-full min-h-[44px] px-4 py-3 rounded bg-light-surface-container-low border border-light-outline-variant text-base sm:text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
               />
             </label>
 
@@ -519,15 +524,17 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     src={rel.img}
                     alt={rel.alt}
                     fallbackLabel={rel.name}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-image-hover group-hover:scale-105"
+                    width={600}
+                    height={800}
+                    className="w-full h-full object-cover transition-transform duration-300 ease-image-hover group-hover:scale-105"
                   />
                 </div>
                 <div className="p-5 flex flex-col gap-1.5">
                   <span className="font-label text-label-sm uppercase text-light-on-surface-variant">
                     {rel.cat}
                   </span>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                    <h3 className="min-w-0 font-headline text-title-lg text-light-on-surface group-hover:text-light-primary transition-colors">
                       {rel.name}
                     </h3>
                     <span className="font-body text-body-sm text-light-on-surface tabular-nums shrink-0">

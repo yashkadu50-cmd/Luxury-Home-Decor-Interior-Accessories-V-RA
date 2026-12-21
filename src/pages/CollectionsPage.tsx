@@ -66,6 +66,9 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
                   src={col.img}
                   alt={col.alt}
                   fallbackLabel={col.title}
+                  width={800}
+                  height={600}
+                  priority={idx === 0}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -89,10 +92,10 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
                     e.preventDefault();
                     onExploreCollection('All', col.id);
                   }}
-                  className="self-start px-6 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-md uppercase hover:bg-charcoal transition-colors inline-flex items-center gap-2"
+                  className="self-start max-w-full min-h-[44px] px-6 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-md uppercase hover:bg-charcoal transition-colors inline-flex items-center gap-2"
                 >
                   <span>Explore {col.title}</span>
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={1.6} aria-hidden="true" />
                 </a>
               </div>
             </article>

@@ -32,6 +32,9 @@ export const StoryPage: React.FC<StoryPageProps> = ({ onStartB2BEnquiry, onNavig
           <SafeImage
             src={IMAGES.brandStoryAtelier}
             alt="Interior view of the VÉRA botanical design atelier workbench displaying potted indoor plants and hand-thrown stoneware vessels"
+            width={600}
+            height={800}
+            priority
             className="w-full h-full object-cover"
           />
         </div>
@@ -103,7 +106,7 @@ export const StoryPage: React.FC<StoryPageProps> = ({ onStartB2BEnquiry, onNavig
               <h3 className="font-label text-label-sm uppercase text-sage-green">
                 Interior Studios &amp; Commercial Spaces We Serve
               </h3>
-              <div className="grid grid-cols-2 gap-3 text-body-sm text-sand-beige">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-body-sm text-sand-beige">
                 {B2B_PARTNERS.map((partner) => (
                   <span key={partner}>· {partner}</span>
                 ))}
@@ -116,7 +119,7 @@ export const StoryPage: React.FC<StoryPageProps> = ({ onStartB2BEnquiry, onNavig
                   e.preventDefault();
                   onStartB2BEnquiry();
                 }}
-                className="px-7 py-3.5 rounded bg-warm-ivory text-charcoal font-label text-label-lg uppercase hover:bg-sand-beige transition-colors"
+                className="w-full sm:w-auto text-center min-h-[48px] inline-flex items-center justify-center px-7 py-3.5 rounded bg-warm-ivory text-charcoal font-label text-label-lg uppercase hover:bg-sand-beige transition-colors"
               >
                 Start a B2B / Bulk Enquiry
               </a>
@@ -137,6 +140,8 @@ export const StoryPage: React.FC<StoryPageProps> = ({ onStartB2BEnquiry, onNavig
             <SafeImage
               src={IMAGES.spaceHospitality}
               alt="Luxury boutique hospitality lobby featuring modern lounge furniture, warm ambient lighting, and tall indoor trees in stone planters"
+              width={600}
+              height={800}
               className="w-full h-full object-cover"
             />
           </div>

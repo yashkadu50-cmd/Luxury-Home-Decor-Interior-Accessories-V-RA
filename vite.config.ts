@@ -3,12 +3,36 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {resolveSiteOrigin} from './src/seo/siteUrl';
 
 export default defineConfig(() => {
+  const siteOrigin = resolveSiteOrigin({
+    SITE_URL: process.env.SITE_URL,
+    VITE_SITE_URL: process.env.VITE_SITE_URL,
+    VERCEL_PROJECT_PRODUCTION_URL: process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  });
+
   return {
+    define: {
+      __SITE_ORIGIN__: JSON.stringify(siteOrigin),
+    },
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'sync-canonical-html',
+        transformIndexHtml(html: string): string {
+          return html
+            .replace(
+              /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+              `<link rel="canonical" href="${siteOrigin}/" />`
+            )
+            .replace(
+              /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
+              `<meta property="og:url" content="${siteOrigin}/" />`
+            );
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -19,8 +43,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(import.meta.dirname, 'dist');
+          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -28,6 +52,28 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      target: 'es2020',
+      cssMinify: true,
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'react-vendor',
+                test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+                priority: 20,
+              },
+              {
+                name: 'icons-vendor',
+                test: /[\\/]node_modules[\\/]lucide-react[\\/]/,
+                priority: 10,
+              },
+            ],
+          },
+        },
+      },
+    },
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {

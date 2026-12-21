@@ -41,10 +41,12 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     background-color: #F6F3ED;
     color: #282B27;
     font-family: "Poppins", system-ui, sans-serif;
+    overflow-x: clip;
   }
 
   button,
@@ -165,6 +167,11 @@
   line-height: 16px;
   letter-spacing: 0.6px;
   font-weight: 400;
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 700px;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -65,16 +65,19 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div>
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[82vh] flex items-end overflow-hidden bg-charcoal">
+      <section className="relative min-h-[75svh] md:min-h-[82vh] flex items-end overflow-hidden bg-charcoal">
         <SafeImage
           src={IMAGES.heroLivingRoom}
           alt="Sunlit luxury minimalist living room interior with modern wood furniture, Monstera, Fiddle Leaf Fig, and matte ceramic planters"
+          width={1600}
+          height={900}
+          priority
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/65 to-charcoal/15" />
         <div className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/45 to-transparent" />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 md:px-8 py-16 md:py-24">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-5 md:px-8 py-12 sm:py-16 md:py-24">
           <div className="max-w-2xl flex flex-col gap-6">
             <span className="font-label text-label-md uppercase text-sand-beige">
               Botanical Lifestyle Showroom
@@ -88,18 +91,18 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="font-body text-body-lg text-warm-ivory/90 max-w-xl text-pretty">
               Discover sculptural indoor plants, stoneware planters, and refined home accessories curated to soften minimalist furniture, catch natural lighting, and elevate modern home interiors.
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-2">
               <a
                 href="#bestsellers"
                 onClick={(e) => handleAnchorClick(e, 'bestsellers')}
-                className="inline-flex items-center justify-center px-8 py-4 rounded bg-warm-ivory text-charcoal uppercase transition-colors duration-200 hover:bg-sand-beige whitespace-nowrap shrink-0"
+                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-6 sm:px-8 py-3.5 sm:py-4 rounded bg-warm-ivory text-charcoal uppercase transition-colors duration-200 hover:bg-sand-beige whitespace-nowrap shrink-0"
               >
                 <span className="font-label text-label-lg">Explore Plants</span>
               </a>
               <button
                 type="button"
                 onClick={onOpenFinder}
-                className="inline-flex items-center justify-center px-8 py-4 rounded border border-warm-ivory/80 text-warm-ivory bg-charcoal/30 uppercase transition-colors duration-200 hover:bg-warm-ivory hover:text-charcoal whitespace-nowrap shrink-0"
+                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-6 sm:px-8 py-3.5 sm:py-4 rounded border border-warm-ivory/80 text-warm-ivory bg-charcoal/30 uppercase transition-colors duration-200 hover:bg-warm-ivory hover:text-charcoal whitespace-nowrap shrink-0"
               >
                 <span className="font-label text-label-lg">Find Your Green</span>
               </button>
@@ -163,7 +166,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 items-stretch">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-5 items-stretch">
           {CATEGORIES.map((cat) => (
             <button
               key={cat.id}
@@ -176,10 +179,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                   src={cat.img}
                   alt={cat.alt}
                   fallbackLabel={cat.title}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-image-hover group-hover:scale-105"
+                  width={600}
+                  height={800}
+                  className="w-full h-full object-cover transition-transform duration-300 ease-image-hover group-hover:scale-105"
                 />
               </div>
-              <div className="p-4 flex flex-col gap-0.5">
+              <div className="p-3 sm:p-4 flex flex-col gap-0.5">
                 <h3 className="font-headline text-title-md text-light-on-surface">{cat.title}</h3>
                 <span className="font-body text-body-sm text-light-on-surface-variant">
                   {cat.subtitle}
@@ -239,7 +244,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                         src={plant.img}
                         alt={plant.alt}
                         fallbackLabel={plant.name}
-                        className="w-full h-full object-cover transition-transform duration-500 ease-image-hover group-hover:scale-105"
+                        width={600}
+                        height={800}
+                        className="w-full h-full object-cover transition-transform duration-300 ease-image-hover group-hover:scale-105"
                       />
                     </a>
                     {plant.petSafe && (
@@ -251,7 +258,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       type="button"
                       onClick={() => onToggleWishlist(plant.name)}
                       aria-label={saved ? `Remove ${plant.name} from wishlist` : `Save ${plant.name} to wishlist`}
-                      className="absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface flex items-center justify-center hover:bg-light-primary hover:text-light-on-primary transition-colors"
+                      className="absolute top-3 right-3 w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-light-surface/90 text-light-on-surface flex items-center justify-center hover:bg-light-primary hover:text-light-on-primary transition-colors"
                     >
                       <Heart
                         className={`w-4 h-4 ${saved ? 'fill-current text-light-primary hover:text-light-on-primary' : ''}`}
@@ -261,8 +268,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
                   <div className="p-5 flex flex-col gap-3 flex-1 justify-between">
                     <div className="flex flex-col gap-1.5">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <h3 className="font-headline text-headline-sm text-light-on-surface">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                        <h3 className="min-w-0 font-headline text-headline-sm text-light-on-surface">
                           <a
                             href={getProductHref(plant.id)}
                             onClick={(e) => {
@@ -298,7 +305,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 4. NEW ARRIVALS */}
-      <section id="new-arrivals" className="scroll-mt-24 max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
+      <section id="new-arrivals" className="cv-auto scroll-mt-24 max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div className="flex flex-col gap-2">
             <span className="font-label text-label-md uppercase text-light-on-surface-variant">
@@ -332,13 +339,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                   src={item.img}
                   alt={item.alt}
                   fallbackLabel={item.name}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-image-hover group-hover:scale-105"
+                  width={600}
+                  height={800}
+                  className="w-full h-full object-cover transition-transform duration-300 ease-image-hover group-hover:scale-105"
                 />
               </a>
               <div className="p-6 flex flex-col gap-3 flex-1 justify-between">
                 <div className="flex flex-col gap-1.5">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="font-headline text-headline-sm text-light-on-surface">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                    <h3 className="min-w-0 font-headline text-headline-sm text-light-on-surface">
                       <a
                         href={getProductHref(item.id)}
                         onClick={(e) => {
@@ -376,7 +385,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 5. PLANTS FOR EVERY SPACE */}
-      <section id="spaces" className="scroll-mt-24 bg-light-primary text-light-on-primary py-16 md:py-24">
+      <section id="spaces" className="cv-auto scroll-mt-24 bg-light-primary text-light-on-primary py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-5 md:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="flex flex-col gap-2">
@@ -402,7 +411,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                         onNavigate('discovery');
                       }
                     }}
-                    className={`px-4 py-2 rounded-full font-label text-label-md transition-colors whitespace-nowrap shrink-0 ${
+                    className={`min-h-[40px] inline-flex items-center px-4 py-2 rounded-full font-label text-label-md transition-colors whitespace-nowrap shrink-0 ${
                       active
                         ? 'bg-warm-ivory text-charcoal'
                         : 'border border-warm-ivory/30 text-warm-ivory hover:border-warm-ivory'
@@ -438,7 +447,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                       src={space.img}
                       alt={space.alt}
                       fallbackLabel={space.name}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-image-hover group-hover:scale-105"
+                      width={600}
+                      height={800}
+                      className="w-full h-full object-cover transition-transform duration-300 ease-image-hover group-hover:scale-105"
                     />
                   </div>
                   <div className="flex items-center justify-between gap-2 w-full">
@@ -477,7 +488,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 6. CURATED BOTANICAL COLLECTIONS */}
-      <section id="collections" className="scroll-mt-24 max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
+      <section id="collections" className="cv-auto scroll-mt-24 max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div className="flex flex-col gap-2">
             <span className="font-label text-label-md uppercase text-light-on-surface-variant">
@@ -516,7 +527,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                   src={col.img}
                   alt={col.alt}
                   fallbackLabel={col.title}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-image-hover group-hover:scale-105"
+                  width={800}
+                  height={600}
+                  className="w-full h-full object-cover transition-transform duration-300 ease-image-hover group-hover:scale-105"
                 />
               </div>
               <div className="p-6 flex flex-col gap-2 flex-1 justify-between">
@@ -548,7 +561,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 7. PLANT STYLING INSPIRATION & B2B */}
       <section
         id="styling"
-        className="scroll-mt-24 border-y border-light-outline-variant bg-light-surface-container py-16 md:py-24"
+        className="cv-auto scroll-mt-24 border-y border-light-outline-variant bg-light-surface-container py-16 md:py-24"
       >
         <div className="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
@@ -556,6 +569,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               <SafeImage
                 src={IMAGES.stylingInspo}
                 alt="Layered matte ivory and sand-beige ceramic planters filled with sculptural indoor greenery against a warm sunlit plaster wall"
+                width={600}
+                height={800}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -595,7 +610,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* 8. PLANT CARE TIPS (JOURNAL) */}
-      <section id="plant-care" className="scroll-mt-24 max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
+      <section id="plant-care" className="cv-auto scroll-mt-24 max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5 flex flex-col gap-6">
             <span className="font-label text-label-md uppercase text-light-on-surface-variant">
@@ -645,6 +660,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               <SafeImage
                 src={IMAGES.journalWatering}
                 alt="Brushed solid brass long-spout watering can hydrating an indoor plant potted in natural terracotta clay"
+                width={800}
+                height={600}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -655,7 +672,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 9. BRAND STORY (ABOUT VÉRA) */}
       <section
         id="our-story"
-        className="scroll-mt-24 border-t border-light-outline-variant bg-light-surface-container-low py-16 md:py-24"
+        className="cv-auto scroll-mt-24 border-t border-light-outline-variant bg-light-surface-container-low py-16 md:py-24"
       >
         <div className="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-5">
@@ -663,6 +680,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               <SafeImage
                 src={IMAGES.brandStoryAtelier}
                 alt="Warmly lit botanical design studio workbench displaying indoor specimen plants, stoneware vessels, and minimalist home décor"
+                width={600}
+                height={800}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -730,7 +749,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       />
 
       {/* 11. NEWSLETTER SUBSCRIPTION */}
-      <section id="newsletter" className="scroll-mt-24 border-t border-light-outline-variant py-16 md:py-20">
+      <section id="newsletter" className="cv-auto scroll-mt-24 border-t border-light-outline-variant py-16 md:py-20">
         <div className="max-w-3xl mx-auto px-5 md:px-8 text-center flex flex-col items-center gap-6">
           <span className="font-label text-label-md uppercase text-light-on-surface-variant">
             Botanical Dispatch
@@ -746,11 +765,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
               aria-label="Email address for newsletter"
-              className="flex-1 px-4 py-3 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+              className="flex-1 min-h-[44px] px-4 py-3 rounded bg-light-surface-container-low border border-light-outline-variant text-base sm:text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
             />
             <button
               type="submit"
-              className="px-7 py-3 rounded bg-light-primary text-light-on-primary uppercase hover:bg-charcoal transition-colors duration-200 font-label text-label-lg whitespace-nowrap shrink-0"
+              className="min-h-[44px] px-7 py-3 rounded bg-light-primary text-light-on-primary uppercase hover:bg-charcoal transition-colors duration-200 font-label text-label-lg whitespace-nowrap shrink-0"
             >
               Subscribe
             </button>

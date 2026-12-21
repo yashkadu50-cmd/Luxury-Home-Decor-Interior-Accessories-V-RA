@@ -60,7 +60,7 @@ export const EnquiryDrawer: React.FC<EnquiryDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-charcoal/50 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex justify-end bg-charcoal/55"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -68,9 +68,9 @@ export const EnquiryDrawer: React.FC<EnquiryDrawerProps> = ({
       aria-modal="true"
       aria-labelledby="enquiry-drawer-title"
     >
-      <div className="bg-light-surface text-light-on-surface border-l border-light-outline-variant w-full max-w-lg h-full flex flex-col shadow-xl">
-        <header className="flex items-center justify-between px-6 py-5 border-b border-light-outline-variant bg-light-surface-container-low shrink-0">
-          <div>
+      <div className="bg-light-surface text-light-on-surface border-l border-light-outline-variant w-full max-w-lg h-dvh flex flex-col shadow-xl">
+        <header className="flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-light-outline-variant bg-light-surface-container-low shrink-0 gap-3">
+          <div className="min-w-0">
             <h2 id="enquiry-drawer-title" className="font-headline text-headline-sm text-light-on-surface">
               Enquiry Bag
             </h2>
@@ -82,13 +82,13 @@ export const EnquiryDrawer: React.FC<EnquiryDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close Enquiry Bag"
-            className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-light-surface-container text-light-on-surface"
+            className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-light-surface-container text-light-on-surface shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </header>
 
-        <div className="p-6 flex-1 flex flex-col gap-6 overflow-y-auto">
+        <div className="p-4 sm:p-6 flex-1 flex flex-col gap-6 overflow-y-auto">
           {bag.length > 0 ? (
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
@@ -112,7 +112,7 @@ export const EnquiryDrawer: React.FC<EnquiryDrawerProps> = ({
                   key={item.key}
                   className="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2"
                 >
-                  <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="font-headline text-title-md text-light-on-surface">{item.name}</p>
                       <p className="font-body text-body-sm text-light-on-surface-variant">
@@ -129,18 +129,18 @@ export const EnquiryDrawer: React.FC<EnquiryDrawerProps> = ({
                         type="button"
                         onClick={() => onUpdateQty(item.key, -1)}
                         aria-label={`Decrease quantity of ${item.name}`}
-                        className="w-7 h-7 rounded border border-light-outline-variant hover:border-light-primary flex items-center justify-center"
+                        className="w-9 h-9 sm:w-8 sm:h-8 rounded border border-light-outline-variant hover:border-light-primary flex items-center justify-center"
                       >
                         <Minus className="w-3.5 h-3.5" />
                       </button>
-                      <span className="font-body text-body-md tabular-nums min-w-[20px] text-center">
+                      <span className="font-body text-body-md tabular-nums min-w-[24px] text-center">
                         {item.qty}
                       </span>
                       <button
                         type="button"
                         onClick={() => onUpdateQty(item.key, 1)}
                         aria-label={`Increase quantity of ${item.name}`}
-                        className="w-7 h-7 rounded border border-light-outline-variant hover:border-light-primary flex items-center justify-center"
+                        className="w-9 h-9 sm:w-8 sm:h-8 rounded border border-light-outline-variant hover:border-light-primary flex items-center justify-center"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -148,9 +148,9 @@ export const EnquiryDrawer: React.FC<EnquiryDrawerProps> = ({
                         type="button"
                         onClick={() => onRemoveItem(item.key)}
                         aria-label={`Remove ${item.name}`}
-                        className="w-7 h-7 rounded text-light-on-surface-variant hover:text-error flex items-center justify-center ml-0.5"
+                        className="w-9 h-9 sm:w-8 sm:h-8 rounded text-light-on-surface-variant hover:text-error flex items-center justify-center ml-0.5"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                       </button>
                     </div>
                   </div>
@@ -197,7 +197,7 @@ export const EnquiryDrawer: React.FC<EnquiryDrawerProps> = ({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Full Name *"
-                className="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                className="w-full min-h-[44px] px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
               />
               <input
                 type="email"
@@ -205,7 +205,7 @@ export const EnquiryDrawer: React.FC<EnquiryDrawerProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Email Address *"
-                className="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                className="w-full min-h-[44px] px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input
@@ -214,7 +214,7 @@ export const EnquiryDrawer: React.FC<EnquiryDrawerProps> = ({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Phone / WhatsApp *"
-                  className="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                  className="w-full min-h-[44px] px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                 />
                 <input
                   type="text"
@@ -222,14 +222,14 @@ export const EnquiryDrawer: React.FC<EnquiryDrawerProps> = ({
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="City *"
-                  className="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                  className="w-full min-h-[44px] px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
                 />
               </div>
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value)}
                 aria-label="Enquiry Type"
-                className="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                className="w-full min-h-[44px] px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
               >
                 {ENQUIRY_TYPES.map((t) => (
                   <option key={t} value={t}>
@@ -242,11 +242,11 @@ export const EnquiryDrawer: React.FC<EnquiryDrawerProps> = ({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Additional requirements or light notes..."
-                className="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+                className="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
               />
               <button
                 type="submit"
-                className="w-full py-3.5 px-6 rounded bg-light-primary text-light-on-primary font-label text-label-lg uppercase hover:bg-charcoal transition-colors"
+                className="w-full min-h-[48px] py-3.5 px-6 rounded bg-light-primary text-light-on-primary font-label text-label-lg uppercase hover:bg-charcoal transition-colors"
               >
                 Submit Consolidated Enquiry
               </button>

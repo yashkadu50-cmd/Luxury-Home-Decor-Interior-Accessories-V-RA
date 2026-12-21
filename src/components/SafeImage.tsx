@@ -5,6 +5,7 @@ interface SafeImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
   alt: string;
   fallbackLabel?: string;
+  priority?: boolean;
 }
 
 export const SafeImage: React.FC<SafeImageProps> = ({
@@ -12,6 +13,12 @@ export const SafeImage: React.FC<SafeImageProps> = ({
   alt,
   className = '',
   fallbackLabel,
+  priority = false,
+  loading,
+  decoding,
+  fetchPriority,
+  width,
+  height,
   ...rest
 }) => {
   const [failed, setFailed] = useState(false);
@@ -38,6 +45,11 @@ export const SafeImage: React.FC<SafeImageProps> = ({
     <img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
+      loading={loading ?? (priority ? 'eager' : 'lazy')}
+      decoding={decoding ?? (priority ? 'sync' : 'async')}
+      fetchPriority={fetchPriority ?? (priority ? 'high' : 'auto')}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

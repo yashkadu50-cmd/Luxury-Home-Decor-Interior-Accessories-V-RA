@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Heart, Menu, Search, ShoppingBag, SlidersHorizontal, X } from 'lucide-react';
 import { ALL_PRODUCTS } from '../data/veraData';
 import { getProductHref, getRouteHref, StaticRouteId } from '../utils/navigation';
@@ -45,18 +45,22 @@ export const Header: React.FC<HeaderProps> = ({
   }, [searchOpen]);
 
   const trimmed = query.trim().toLowerCase();
-  const hits = trimmed
-    ? ALL_SEARCHABLE.filter(
-        (p) =>
-          p.name.toLowerCase().includes(trimmed) ||
-          p.cat.toLowerCase().includes(trimmed) ||
-          p.light.toLowerCase().includes(trimmed)
-      ).slice(0, 8)
-    : [];
+  const hits = useMemo(
+    () =>
+      trimmed
+        ? ALL_SEARCHABLE.filter(
+            (p) =>
+              p.name.toLowerCase().includes(trimmed) ||
+              p.cat.toLowerCase().includes(trimmed) ||
+              p.light.toLowerCase().includes(trimmed)
+          ).slice(0, 8)
+        : [],
+    [trimmed]
+  );
 
   return (
     <header className="sticky top-0 z-40 bg-light-surface/95 backdrop-blur-xs border-b border-light-outline-variant">
-      <div className="max-w-7xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between gap-4 md:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4 md:gap-8">
         {/* Brand Mark */}
         <a
           href={getRouteHref('home')}
@@ -65,7 +69,7 @@ export const Header: React.FC<HeaderProps> = ({
             onNavigate('home');
             setMobileMenuOpen(false);
           }}
-          className="font-display text-headline-md tracking-widest text-light-on-surface uppercase whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
+          className="font-display text-[22px] sm:text-headline-md tracking-widest text-light-on-surface uppercase whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary"
         >
           VÉRA
         </a>
@@ -97,13 +101,13 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Utility Actions */}
-        <div className="flex items-center gap-1.5 md:gap-3 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-1.5 md:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
             aria-label="Search botanical catalogue"
             aria-expanded={searchOpen}
-            className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 min-w-10 min-h-10 px-2 sm:px-2.5 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors whitespace-nowrap shrink-0"
           >
             <Search className="w-[18px] h-[18px]" strokeWidth={1.6} aria-hidden="true" />
             <span className="hidden xl:inline font-label text-label-md uppercase">Search</span>
@@ -116,7 +120,7 @@ export const Header: React.FC<HeaderProps> = ({
               onNavigate('discovery');
             }}
             aria-label="Open Plant Finder and Room Inspiration"
-            className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-full transition-colors whitespace-nowrap shrink-0 ${
+            className={`hidden sm:inline-flex items-center justify-center gap-1.5 min-w-10 min-h-10 px-2.5 py-2 rounded-full transition-colors whitespace-nowrap shrink-0 ${
               route === 'discovery'
                 ? 'bg-light-surface-container text-light-primary'
                 : 'text-light-on-surface hover:bg-light-surface-container'
@@ -130,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={onOpenWishlist}
             aria-label={`Saved wishlist (${wishlistCount})`}
-            className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1 sm:gap-1.5 min-w-10 min-h-10 px-2 sm:px-2.5 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors whitespace-nowrap shrink-0"
           >
             <Heart
               className={`w-[18px] h-[18px] ${wishlistCount > 0 ? 'fill-light-primary text-light-primary' : ''}`}
@@ -145,7 +149,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenBag}
-            className="inline-flex items-center gap-2 px-3.5 md:px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-10 px-2.5 sm:px-3.5 md:px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors whitespace-nowrap shrink-0"
           >
             <ShoppingBag className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
             <span className="hidden sm:inline font-label text-label-md uppercase">Enquiry Bag</span>
@@ -156,7 +160,7 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-light-surface-container text-light-on-surface shrink-0"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-light-surface-container text-light-on-surface shrink-0"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -166,7 +170,7 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Expandable Search Bar */}
       {searchOpen && (
         <div className="border-t border-light-outline-variant bg-light-surface-container-low">
-          <div className="max-w-7xl mx-auto px-5 md:px-8 py-4 flex items-center gap-3">
+          <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-4 flex items-center gap-3">
             <Search className="w-5 h-5 text-light-on-surface-variant shrink-0" aria-hidden="true" />
             <input
               ref={inputRef}
@@ -175,13 +179,13 @@ export const Header: React.FC<HeaderProps> = ({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search plants, planters, terrariums, or light conditions..."
               aria-label="Search botanical catalogue"
-              className="w-full bg-transparent border-0 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none"
+              className="w-full min-w-0 bg-transparent border-0 text-base sm:text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-primary whitespace-nowrap shrink-0"
+                className="font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-primary whitespace-nowrap shrink-0 min-h-9 px-1.5"
               >
                 Clear
               </button>
@@ -190,7 +194,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => setSearchOpen(false)}
               aria-label="Close search"
-              className="p-1.5 rounded-full hover:bg-light-surface-container text-light-on-surface-variant shrink-0"
+              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-light-surface-container text-light-on-surface-variant shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
@@ -228,7 +232,7 @@ export const Header: React.FC<HeaderProps> = ({
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="lg:hidden border-t border-light-outline-variant bg-light-surface-container-low px-5 py-4 flex flex-col gap-1"
+          className="lg:hidden border-t border-light-outline-variant bg-light-surface-container-low px-4 sm:px-5 py-4 flex flex-col gap-1 max-h-[calc(100dvh-5rem)] overflow-y-auto"
         >
           {NAV_ITEMS.map((item) => {
             const active =
@@ -243,7 +247,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setMobileMenuOpen(false);
                 }}
                 aria-current={route === item.id ? 'page' : undefined}
-                className={`text-left py-2.5 px-2 font-label text-label-md uppercase transition-colors ${
+                className={`text-left py-3 px-2.5 min-h-[44px] flex items-center font-label text-label-md uppercase transition-colors ${
                   active
                     ? 'text-light-primary font-medium'
                     : 'text-light-on-surface-variant hover:text-light-primary'
@@ -260,7 +264,7 @@ export const Header: React.FC<HeaderProps> = ({
               onNavigate('discovery');
               setMobileMenuOpen(false);
             }}
-            className="text-left py-2.5 px-2 font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary"
+            className="text-left py-3 px-2.5 min-h-[44px] flex items-center font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary"
           >
             Find Your Plant
           </a>
@@ -271,9 +275,20 @@ export const Header: React.FC<HeaderProps> = ({
               onNavigate('enquiry');
               setMobileMenuOpen(false);
             }}
-            className="text-left py-2.5 px-2 font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary"
+            className="text-left py-3 px-2.5 min-h-[44px] flex items-center font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary"
           >
             Enquiry Bag ({bagCount})
+          </a>
+          <a
+            href={getRouteHref('contact')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('contact');
+              setMobileMenuOpen(false);
+            }}
+            className="text-left py-3 px-2.5 min-h-[44px] flex items-center font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary"
+          >
+            Contact Our Studio
           </a>
         </nav>
       )}

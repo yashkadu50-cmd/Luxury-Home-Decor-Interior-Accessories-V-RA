@@ -97,13 +97,13 @@ export const DiscoveryPage: React.FC<DiscoveryPageProps> = ({
           Filter by Lighting, Room Size &amp; Care
         </h2>
 
-        <div className="bg-light-surface-container-low border border-light-outline-variant rounded p-6 md:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-10">
+        <div className="bg-light-surface-container-low border border-light-outline-variant rounded p-4 sm:p-6 md:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 mb-10">
           <label className="flex flex-col gap-1.5">
             <span className="font-label text-label-md uppercase text-light-on-surface">Sunlight</span>
             <select
               value={light}
               onChange={(e) => setLight(e.target.value)}
-              className="px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-light-primary focus:outline-none"
+              className="min-h-[44px] px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:outline-none"
             >
               <option value="Any">Any Sunlight</option>
               <option value="Low">Low</option>
@@ -118,7 +118,7 @@ export const DiscoveryPage: React.FC<DiscoveryPageProps> = ({
             <select
               value={care}
               onChange={(e) => setCare(e.target.value)}
-              className="px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-light-primary focus:outline-none"
+              className="min-h-[44px] px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:outline-none"
             >
               <option value="Any">Any Preference</option>
               <option value="Easy">Easy</option>
@@ -133,7 +133,7 @@ export const DiscoveryPage: React.FC<DiscoveryPageProps> = ({
             <select
               value={size}
               onChange={(e) => setSize(e.target.value)}
-              className="px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-light-primary focus:outline-none"
+              className="min-h-[44px] px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:outline-none"
             >
               <option value="Any">Any Space</option>
               <option value="Small">Small</option>
@@ -148,7 +148,7 @@ export const DiscoveryPage: React.FC<DiscoveryPageProps> = ({
             <select
               value={plantType}
               onChange={(e) => setPlantType(e.target.value)}
-              className="px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md focus:border-light-primary focus:outline-none"
+              className="min-h-[44px] px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:outline-none"
             >
               <option value="Any">Any Type</option>
               <option value="Decorative">Decorative</option>
@@ -157,7 +157,7 @@ export const DiscoveryPage: React.FC<DiscoveryPageProps> = ({
             </select>
           </label>
           <div className="flex flex-col justify-end">
-            <label className="inline-flex items-center gap-2.5 px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant cursor-pointer">
+            <label className="min-h-[44px] inline-flex items-center gap-2.5 px-3 py-2.5 rounded bg-light-surface border border-light-outline-variant cursor-pointer">
               <input
                 type="checkbox"
                 checked={petSafeOnly}
@@ -191,7 +191,9 @@ export const DiscoveryPage: React.FC<DiscoveryPageProps> = ({
                     src={m.img}
                     alt={m.alt}
                     fallbackLabel={m.name}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-image-hover group-hover:scale-105"
+                    width={600}
+                    height={800}
+                    className="w-full h-full object-cover transition-transform duration-300 ease-image-hover group-hover:scale-105"
                   />
                   {m.petSafe && (
                     <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">
@@ -201,8 +203,8 @@ export const DiscoveryPage: React.FC<DiscoveryPageProps> = ({
                 </a>
                 <div className="p-5 flex flex-col gap-3 flex-1 justify-between">
                   <div className="flex flex-col gap-1.5">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <h3 className="font-headline text-headline-sm text-light-on-surface">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                      <h3 className="min-w-0 font-headline text-headline-sm text-light-on-surface">
                         <a
                           href={getProductHref(m.id)}
                           onClick={(e) => {
@@ -223,7 +225,7 @@ export const DiscoveryPage: React.FC<DiscoveryPageProps> = ({
                   <button
                     type="button"
                     onClick={() => onAddToBag(m)}
-                    className="w-full py-2.5 px-3 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary font-label text-label-sm uppercase transition-colors"
+                    className="w-full min-h-[42px] py-2.5 px-3 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary font-label text-label-sm uppercase transition-colors"
                   >
                     Add to Bag
                   </button>
@@ -281,6 +283,8 @@ export const DiscoveryPage: React.FC<DiscoveryPageProps> = ({
                   src={space.img}
                   alt={space.alt}
                   fallbackLabel={space.name}
+                  width={600}
+                  height={800}
                   className="w-full h-full object-cover"
                 />
               </div>

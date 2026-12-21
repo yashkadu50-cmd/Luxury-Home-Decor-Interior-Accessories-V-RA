@@ -39,7 +39,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-charcoal/50 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex justify-end bg-charcoal/55"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -47,9 +47,9 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
       aria-modal="true"
       aria-labelledby="wishlist-drawer-title"
     >
-      <div className="bg-light-surface text-light-on-surface border-l border-light-outline-variant w-full max-w-md h-full flex flex-col shadow-xl">
-        <header className="flex items-center justify-between px-6 py-5 border-b border-light-outline-variant bg-light-surface-container-low shrink-0">
-          <div>
+      <div className="bg-light-surface text-light-on-surface border-l border-light-outline-variant w-full max-w-md h-dvh flex flex-col shadow-xl">
+        <header className="flex items-center justify-between px-4 sm:px-6 py-4 sm:py-5 border-b border-light-outline-variant bg-light-surface-container-low shrink-0 gap-3">
+          <div className="min-w-0">
             <h2 id="wishlist-drawer-title" className="font-headline text-headline-sm text-light-on-surface">
               Saved Wishlist
             </h2>
@@ -61,13 +61,13 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close Wishlist"
-            className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-light-surface-container text-light-on-surface"
+            className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-light-surface-container text-light-on-surface shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </header>
 
-        <div className="p-6 flex-1 overflow-y-auto flex flex-col gap-4">
+        <div className="p-4 sm:p-6 flex-1 overflow-y-auto flex flex-col gap-4">
           {savedProducts.length === 0 ? (
             <div className="py-12 text-center flex flex-col items-center gap-3">
               <Heart className="w-8 h-8 text-light-on-surface-variant/50" strokeWidth={1.25} />
@@ -94,6 +94,8 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                     src={item.img}
                     alt={item.alt}
                     fallbackLabel={item.name}
+                    width={64}
+                    height={80}
                     className="w-full h-full object-cover"
                   />
                 </a>
@@ -114,7 +116,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                       type="button"
                       onClick={() => onToggleWishlist(item.name)}
                       aria-label={`Remove ${item.name} from wishlist`}
-                      className="text-light-on-surface-variant hover:text-error shrink-0"
+                      className="p-2 -mr-2 -mt-1 rounded-full text-light-on-surface-variant hover:text-error shrink-0"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -128,7 +130,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                       onAddToBag(item);
                       onClose();
                     }}
-                    className="self-start mt-1 font-label text-label-sm uppercase text-light-primary hover:underline underline-offset-4"
+                    className="self-start mt-1 py-1.5 font-label text-label-sm uppercase text-light-primary hover:underline underline-offset-4"
                   >
                     Move to Enquiry Bag
                   </button>

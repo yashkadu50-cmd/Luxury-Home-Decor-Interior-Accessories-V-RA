@@ -1,10 +1,11 @@
 import React, { useMemo } from 'react';
 import { ArrowLeft, ArrowRight, ChevronRight } from 'lucide-react';
 import { ALL_PRODUCTS } from '../data/veraData';
-import { JOURNAL_ARTICLES_FULL } from '../data/journalData';
+import { getJournalArticleBySlug, JOURNAL_ARTICLES_FULL } from '../data/journalData';
 import { JournalArticleFull, Product } from '../types';
 import { SafeImage } from '../components/SafeImage';
 import { FaqSection } from '../components/FaqSection';
+import { usePageSeo } from '../seo/usePageSeo';
 import {
   getJournalHref,
   getProductHref,
@@ -14,18 +15,20 @@ import {
 } from '../utils/navigation';
 
 interface JournalArticlePageProps {
-  article: JournalArticleFull | null;
+  articleSlug: string | null;
   onNavigate: (route: StaticRouteId, sectionId?: string) => void;
   onNavigateArticle: (slug: string) => void;
   onSelectProduct: (product: Product) => void;
 }
 
 export const JournalArticlePage: React.FC<JournalArticlePageProps> = ({
-  article,
+  articleSlug,
   onNavigate,
   onNavigateArticle,
   onSelectProduct,
 }) => {
+  const article = useMemo(() => getJournalArticleBySlug(articleSlug), [articleSlug]);
+  usePageSeo('journal-article', null, article);
   const relatedProducts = useMemo(() => {
     if (!article) return [];
     return article.relatedProductIds
@@ -116,7 +119,7 @@ export const JournalArticlePage: React.FC<JournalArticlePageProps> = ({
               <li aria-hidden="true">
                 <ChevronRight className="w-3.5 h-3.5" strokeWidth={1.6} />
               </li>
-              <li aria-current="page" className="text-light-on-surface truncate max-w-[260px] md:max-w-none">
+              <li aria-current="page" className="text-light-on-surface truncate max-w-[180px] sm:max-w-[300px] md:max-w-none">
                 {article.title}
               </li>
             </ol>
@@ -161,13 +164,16 @@ export const JournalArticlePage: React.FC<JournalArticlePageProps> = ({
               src={article.img}
               alt={article.alt}
               fallbackLabel={article.title}
+              width={1280}
+              height={720}
+              priority
               className="w-full h-full object-cover"
             />
           </div>
         </div>
 
         {/* Reading Column */}
-        <div className="max-w-[68ch] mx-auto px-5 md:px-8 pb-16 md:pb-20 flex flex-col gap-10">
+        <div className="max-w-[68ch] mx-auto px-5 md:px-8 pb-16 md:pb-20 flex flex-col gap-8 md:gap-10 break-words">
           {/* Quick Section Navigation */}
           <nav
             aria-label="In This Guide"
@@ -219,7 +225,7 @@ export const JournalArticlePage: React.FC<JournalArticlePageProps> = ({
               id={section.id}
               className="scroll-mt-24 flex flex-col gap-5 pt-2"
             >
-              <h2 className="font-headline text-headline-md text-light-on-surface">
+              <h2 className="font-headline text-headline-sm md:text-headline-md text-light-on-surface">
                 {section.heading}
               </h2>
 
@@ -284,7 +290,7 @@ export const JournalArticlePage: React.FC<JournalArticlePageProps> = ({
             <span className="font-label text-label-sm uppercase text-light-on-surface-variant">
               In Closing
             </span>
-            <h2 className="font-headline text-headline-md text-light-on-surface">
+            <h2 className="font-headline text-headline-sm md:text-headline-md text-light-on-surface">
               Key Takeaways
             </h2>
             <p className="font-body text-body-md md:text-body-lg text-light-on-surface-variant leading-relaxed">
@@ -325,7 +331,7 @@ export const JournalArticlePage: React.FC<JournalArticlePageProps> = ({
                 </a>
               </div>
 
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+              <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
                 {relatedProducts.map((product) => (
                   <a
                     key={product.id}
@@ -341,10 +347,12 @@ export const JournalArticlePage: React.FC<JournalArticlePageProps> = ({
                         src={product.img}
                         alt={product.alt}
                         fallbackLabel={product.name}
-                        className="w-full h-full object-cover transition-transform duration-500 ease-image-hover group-hover:scale-105"
+                        width={640}
+                        height={800}
+                        className="w-full h-full object-cover transition-transform duration-300 ease-image-hover group-hover:scale-105"
                       />
                     </div>
-                    <div className="p-4 flex flex-col gap-1 flex-1 justify-between">
+                    <div className="p-3.5 sm:p-4 flex flex-col gap-1 flex-1 justify-between">
                       <div>
                         <span className="font-label text-label-sm uppercase text-light-on-surface-variant">
                           {product.cat}
@@ -437,7 +445,9 @@ export const JournalArticlePage: React.FC<JournalArticlePageProps> = ({
                       src={rel.img}
                       alt={rel.alt}
                       fallbackLabel={rel.title}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-image-hover group-hover:scale-105"
+                      width={800}
+                      height={600}
+                      className="w-full h-full object-cover transition-transform duration-300 ease-image-hover group-hover:scale-105"
                     />
                   </a>
                   <div className="p-6 flex flex-col gap-3 flex-1 justify-between">

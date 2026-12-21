@@ -43,7 +43,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/50 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-charcoal/55"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -51,13 +51,13 @@ export const FinderModal: React.FC<FinderModalProps> = ({
       aria-modal="true"
       aria-labelledby="finder-dialog-title"
     >
-      <div className="bg-light-surface text-light-on-surface border border-light-outline-variant rounded w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 md:p-8 flex flex-col gap-6 shadow-xl">
+      <div className="bg-light-surface text-light-on-surface border border-light-outline-variant rounded w-full max-w-2xl max-h-[90dvh] overflow-y-auto p-5 sm:p-6 md:p-8 flex flex-col gap-6 shadow-xl">
         <header className="flex items-start justify-between border-b border-light-outline-variant pb-4 gap-4">
-          <div>
+          <div className="min-w-0">
             <span className="font-label text-label-md uppercase text-light-on-surface-variant">
               Signature Discovery
             </span>
-            <h2 id="finder-dialog-title" className="font-headline text-headline-md text-light-on-surface">
+            <h2 id="finder-dialog-title" className="font-headline text-headline-sm sm:text-headline-md text-light-on-surface">
               Find Your Plant
             </h2>
           </div>
@@ -65,7 +65,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close Find Your Plant"
-            className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-light-surface-container shrink-0"
+            className="w-10 h-10 rounded-full flex items-center justify-center hover:bg-light-surface-container shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -79,7 +79,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
             <select
               value={light}
               onChange={(e) => setLight(e.target.value as typeof light)}
-              className="px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md focus:border-light-primary focus:outline-none"
+              className="min-h-[44px] px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:outline-none"
             >
               <option value="Any">Any Light</option>
               <option value="Low">Low</option>
@@ -94,7 +94,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
             <select
               value={care}
               onChange={(e) => setCare(e.target.value as typeof care)}
-              className="px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md focus:border-light-primary focus:outline-none"
+              className="min-h-[44px] px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-base sm:text-body-md focus:border-light-primary focus:outline-none"
             >
               <option value="Any">Any Preference</option>
               <option value="Easy">Easy</option>
@@ -135,7 +135,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
                 className="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2 justify-between"
               >
                 <div className="flex flex-col gap-1">
-                  <div className="flex items-baseline justify-between gap-2">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                     <a
                       href={getProductHref(p.id)}
                       onClick={(e) => {
@@ -143,7 +143,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
                         onSelectProduct(p);
                         onClose();
                       }}
-                      className="font-headline text-title-md text-light-on-surface hover:text-light-primary transition-colors"
+                      className="min-w-0 font-headline text-title-md text-light-on-surface hover:text-light-primary transition-colors"
                     >
                       {p.name}
                     </a>

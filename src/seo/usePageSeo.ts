@@ -7,14 +7,24 @@ import {
   getJournalHref,
   getProductHref,
   getRouteHref,
+  normalizeSlug,
+  resolveCatalogueSlug,
 } from '../utils/navigation';
+import {
+  getCanonicalOrigin,
+  INDEXABLE_ROBOTS_CONTENT,
+  NOINDEX_ROBOTS_CONTENT,
+} from './siteUrl';
 
 function upsertMetaTag(
   selector: string,
   attributes: Record<string, string>,
   content: string
 ): void {
-  let tag = document.head.querySelector<HTMLMetaElement>(selector);
+  const existing = Array.from(document.head.querySelectorAll<HTMLMetaElement>(selector));
+  let tag = existing[0];
+  // Remove any duplicate tags so crawlers see exactly one directive per property/name
+  existing.slice(1).forEach((dup) => dup.remove());
   if (!tag) {
     tag = document.createElement('meta');
     Object.entries(attributes).forEach(([key, value]) => {
@@ -26,7 +36,11 @@ function upsertMetaTag(
 }
 
 function upsertCanonicalLink(href: string): void {
-  let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  const existing = Array.from(
+    document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')
+  );
+  let link = existing[0];
+  existing.slice(1).forEach((dup) => dup.remove());
   if (!link) {
     link = document.createElement('link');
     link.setAttribute('rel', 'canonical');
@@ -193,10 +207,25 @@ export function usePageSeo(
   route: RouteId,
   activeProduct?: Product | null,
   activeArticle?: JournalArticleFull | null,
-  catalogueSlug?: string | null
+  catalogueSlug?: string | null,
+  enabled = true
 ): void {
   useEffect(() => {
-    const origin = window.location.origin;
+    if (!enabled) return;
+    const origin = getCanonicalOrigin();
+
+    const resolvedCatalogue = route === 'catalogue' ? resolveCatalogueSlug(catalogueSlug ?? null) : null;
+    const isValidCatalogueSlug = Boolean(
+      resolvedCatalogue &&
+        (resolvedCatalogue.category !== 'All' ||
+          resolvedCatalogue.collectionId ||
+          resolvedCatalogue.curatedView)
+    );
+    const canonicalCatalogueSlug = isValidCatalogueSlug ? normalizeSlug(catalogueSlug ?? '') : null;
+
+    const isMissingEntity =
+      (route === 'product' && !activeProduct) ||
+      (route === 'journal-article' && !activeArticle);
 
     const seo =
       route === 'product' && activeProduct
@@ -222,23 +251,31 @@ export function usePageSeo(
             ogType: 'website' as const,
           }
         : route === 'catalogue'
-        ? buildCatalogueSeo(catalogueSlug ?? null)
+        ? buildCatalogueSeo(canonicalCatalogueSlug)
         : PAGE_SEO[route] ?? PAGE_SEO.home;
 
-    const pageUrl =
+    // Build clean, lowercase, query/hash-free canonical path matching sitemap.xml
+    const canonicalPath =
       route === 'product' && activeProduct
-        ? `${origin}${getProductHref(activeProduct.id)}`
+        ? getProductHref(activeProduct.id)
         : route === 'journal-article' && activeArticle
-        ? `${origin}${getJournalHref(activeArticle.slug)}`
+        ? getJournalHref(activeArticle.slug)
         : route === 'catalogue'
-        ? `${origin}${getCatalogueHref('All', catalogueSlug ?? null)}`
+        ? getCatalogueHref('All', canonicalCatalogueSlug)
         : route === 'product' || route === 'journal-article'
-        ? `${origin}${window.location.pathname}`
-        : `${origin}${getRouteHref(route)}`;
+        ? window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/'
+        : getRouteHref(route);
+
+    const pageUrl = `${origin}${canonicalPath}`;
 
     document.title = seo.title;
 
     upsertMetaTag('meta[name="description"]', { name: 'description' }, seo.description);
+    upsertMetaTag(
+      'meta[name="robots"]',
+      { name: 'robots' },
+      isMissingEntity ? NOINDEX_ROBOTS_CONTENT : INDEXABLE_ROBOTS_CONTENT
+    );
 
     // OpenGraph metadata
     upsertMetaTag('meta[property="og:type"]', { property: 'og:type' }, seo.ogType ?? 'website');
@@ -273,5 +310,5 @@ export function usePageSeo(
       'vera-article-jsonld',
       route === 'journal-article' ? buildArticleSchema(activeArticle, pageUrl, origin) : null
     );
-  }, [route, activeProduct, activeArticle, catalogueSlug]);
+  }, [route, activeProduct, activeArticle, catalogueSlug, enabled]);
 }

@@ -195,14 +195,14 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter by name or care..."
             aria-label="Search products"
-            className="w-full pl-10 pr-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+            className="w-full min-h-[44px] pl-10 pr-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-base sm:text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
           />
         </div>
       </div>
 
       {/* Active Collection / Room / Lighting Notice */}
       {(activeCollection || curatedView) && (
-        <div className="mt-6 flex items-center justify-between gap-4 px-4 py-3 rounded bg-light-surface-container border border-light-outline-variant">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded bg-light-surface-container border border-light-outline-variant">
           <p className="font-body text-body-sm text-light-on-surface">
             Showing curated items in{' '}
             <strong className="font-medium">
@@ -237,7 +237,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
                 onNavigateCatalogue(f.id);
               }}
               aria-current={active ? 'page' : undefined}
-              className={`px-4 py-2 rounded-full font-label text-label-md transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+              className={`min-h-[40px] inline-flex items-center px-4 py-2 rounded-full font-label text-label-md transition-colors whitespace-nowrap shrink-0 tabular-nums ${
                 active
                   ? 'bg-light-primary text-light-on-primary'
                   : 'border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary'
@@ -259,7 +259,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
                 onNavigateCatalogue('All', chip.slug);
               }}
               aria-current={active ? 'page' : undefined}
-              className={`px-4 py-2 rounded-full font-label text-label-md transition-colors whitespace-nowrap shrink-0 ${
+              className={`min-h-[40px] inline-flex items-center px-4 py-2 rounded-full font-label text-label-md transition-colors whitespace-nowrap shrink-0 ${
                 active
                   ? 'bg-light-primary text-light-on-primary'
                   : 'border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary'
@@ -331,7 +331,9 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
                       src={p.img}
                       alt={p.alt}
                       fallbackLabel={p.name}
-                      className="w-full h-full object-cover transition-transform duration-500 ease-image-hover group-hover:scale-105"
+                      width={600}
+                      height={800}
+                      className="w-full h-full object-cover transition-transform duration-300 ease-image-hover group-hover:scale-105"
                     />
                   </a>
                   {showPetBadge && (
@@ -343,7 +345,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
                     type="button"
                     onClick={() => onToggleWishlist(p.name)}
                     aria-label={saved ? `Remove ${p.name} from wishlist` : `Save ${p.name} to wishlist`}
-                    className="absolute top-3 right-3 w-8 h-8 rounded-full bg-light-surface/90 text-light-on-surface flex items-center justify-center hover:bg-light-primary hover:text-light-on-primary transition-colors"
+                    className="absolute top-3 right-3 w-10 h-10 sm:w-9 sm:h-9 rounded-full bg-light-surface/90 text-light-on-surface flex items-center justify-center hover:bg-light-primary hover:text-light-on-primary transition-colors"
                   >
                     <Heart
                       className={`w-4 h-4 ${saved ? 'fill-current text-light-primary' : ''}`}
@@ -357,8 +359,8 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
                     <span className="font-label text-label-sm uppercase text-light-on-surface-variant">
                       {p.cat}
                     </span>
-                    <div className="flex items-baseline justify-between gap-2">
-                      <h3 className="font-headline text-headline-sm text-light-on-surface">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                      <h3 className="min-w-0 font-headline text-headline-sm text-light-on-surface">
                         <a
                           href={getProductHref(p.id)}
                           onClick={(e) => {
@@ -390,14 +392,14 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
                         e.preventDefault();
                         onSelectProduct(p);
                       }}
-                      className="px-3 py-2.5 rounded border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-sm uppercase transition-colors whitespace-nowrap shrink-0 inline-flex items-center justify-center"
+                      className="min-h-[42px] px-3.5 py-2.5 rounded border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-sm uppercase transition-colors whitespace-nowrap shrink-0 inline-flex items-center justify-center"
                     >
                       Details
                     </a>
                     <button
                       type="button"
                       onClick={() => handleQuickAdd(p)}
-                      className={`flex-1 py-2.5 px-3 rounded border font-label text-label-sm uppercase transition-colors whitespace-nowrap ${
+                      className={`flex-1 min-h-[42px] py-2.5 px-3 rounded border font-label text-label-sm uppercase transition-colors whitespace-nowrap ${
                         justAddedId === p.id
                           ? 'bg-light-primary text-light-on-primary border-light-primary'
                           : 'bg-light-surface border-light-outline-variant text-light-on-surface hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary'
@@ -536,7 +538,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
         </div>
       </section>
 
-      <div className="mt-16 -mx-5 md:-mx-8">
+      <div className="mt-16 border-x border-b border-light-outline-variant rounded overflow-hidden">
         <FaqSection
           faqs={CATALOGUE_FAQS}
           sectionId="catalogue-faq"
@@ -555,7 +557,7 @@ export const CataloguePage: React.FC<CataloguePageProps> = ({
               <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
             </a>
           }
-          className="border-b border-light-outline-variant rounded-none"
+          className="rounded-none"
         />
       </div>
     </main>
