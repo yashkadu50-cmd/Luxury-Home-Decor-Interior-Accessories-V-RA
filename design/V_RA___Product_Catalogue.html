@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Catalogue — VÉRA Botanical</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="252cdc2d90996f2f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F6F3ED',
+        'sage-green': '#A8B5A0',
+        'forest-green': '#34483A',
+        'sand-beige': '#DED3C3',
+        'earth-brown': '#88735E',
+        'charcoal': '#282B27',
+        'success': '#2E5A3C',
+        'warning': '#94662D',
+        'error': '#A33B2E',
+        'on-error': '#FFFFFF',
+        'light-primary': '#34483A',
+        'light-on-primary': '#F6F3ED',
+        'light-secondary': '#A8B5A0',
+        'light-on-secondary': '#282B27',
+        'light-tertiary': '#88735E',
+        'light-on-tertiary': '#FFFFFE',
+        'light-surface': '#F6F3ED',
+        'light-on-surface': '#282B27',
+        'light-on-surface-variant': '#5A5248',
+        'light-surface-container-low': '#FAF8F4',
+        'light-surface-container': '#EDE7DC',
+        'light-surface-container-high': '#DED3C3',
+        'light-outline': '#88735E',
+        'light-outline-variant': '#DED3C3',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.35px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-hover': '600ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'image-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary selection:text-light-on-secondary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Shell Header -->
+    <header class="sticky top-0 z-40 bg-light-surface/95 border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between gap-6">
+        <a href="../vera-homepage/VeraHomepage.html" class="font-display text-headline-md tracking-widest text-light-on-surface uppercase">
+          <span data-design-text-token="headline-md">VÉRA</span>
+        </a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-8">
+          <a href="../vera-homepage/VeraHomepage.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary transition-colors"><span data-design-text-token="label-md">Home</span></a>
+          <a href="../vera-catalogue/VeraCatalogue.html" class="font-label text-label-md uppercase text-light-primary underline underline-offset-4"><span data-design-text-token="label-md">Shop Plants</span></a>
+          <a href="../vera-collections/VeraCollections.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary transition-colors"><span data-design-text-token="label-md">Collections</span></a>
+          <a href="../vera-journal/VeraJournal.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary transition-colors"><span data-design-text-token="label-md">Plant Care</span></a>
+          <a href="../vera-about-b2b/VeraAboutB2B.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary transition-colors"><span data-design-text-token="label-md">Our Story</span></a>
+        </nav>
+        <div class="flex items-center gap-2 md:gap-4">
+          <a href="../vera-discovery/VeraDiscovery.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors" aria-label="Find Your Plant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+            <span class="hidden xl:inline font-label text-label-md uppercase">Plant Finder</span>
+          </a>
+          <a href="../vera-enquiry/VeraEnquiry.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span class="hidden sm:inline font-label text-label-md uppercase">Enquiry Bag</span>
+            <span id="bag-count" class="font-label text-label-sm tabular-nums">(0)</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl mx-auto w-full px-5 md:px-8 py-12 md:py-16">
+      <!-- Page Intro -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-light-outline-variant">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Botanical Catalogue</span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">Specimens, Vessels &amp; Essentials</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Every plant, planter, and terrarium is available for bespoke enquiry. Select any item to inspect care specifications or add it to your Enquiry Bag.
+          </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="w-full md:w-80 relative flex items-center">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input id="catalogue-search" type="search" placeholder="Filter by name or care..." aria-label="Search products" class="w-full pl-11 pr-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </div>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="flex flex-wrap items-center gap-2.5 py-6" role="tablist" aria-label="Product categories">
+        <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="cat-chip px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors" data-cat="All">All (33)</button>
+        <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="cat-chip px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors" data-cat="Indoor Plants">Indoor Plants (10)</button>
+        <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="cat-chip px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors" data-cat="Succulents &amp; Cacti">Succulents &amp; Cacti (4)</button>
+        <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="cat-chip px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors" data-cat="Planters">Planters (5)</button>
+        <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="cat-chip px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors" data-cat="Hanging Plants">Hanging Plants (5)</button>
+        <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="cat-chip px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors" data-cat="Accessories">Accessories (6)</button>
+        <button type="button" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="cat-chip px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors" data-cat="Terrariums">Terrariums (3)</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="catalogue-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch"></div>
+    </main>
+
+    <!-- Shared Shell Footer -->
+    <footer class="bg-charcoal text-warm-ivory py-14 border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div class="flex flex-col gap-3">
+          <span class="font-display text-headline-md tracking-widest uppercase">VÉRA</span>
+          <p class="font-body text-body-sm text-sand-beige">Bring Nature Home.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md uppercase text-sand-beige mb-1">Catalogue</span>
+          <a href="../vera-catalogue/VeraCatalogue.html" class="font-body text-body-sm text-warm-ivory/80 hover:text-warm-ivory">All Plants &amp; Planters</a>
+          <a href="../vera-collections/VeraCollections.html" class="font-body text-body-sm text-warm-ivory/80 hover:text-warm-ivory">Botanical Collections</a>
+          <a href="../vera-discovery/VeraDiscovery.html" class="font-body text-body-sm text-warm-ivory/80 hover:text-warm-ivory">Find Your Plant</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md uppercase text-sand-beige mb-1">Services</span>
+          <a href="../vera-discovery/VeraDiscovery.html" class="font-body text-body-sm text-warm-ivory/80 hover:text-warm-ivory">Shop by Space</a>
+          <a href="../vera-about-b2b/VeraAboutB2B.html" class="font-body text-body-sm text-warm-ivory/80 hover:text-warm-ivory">B2B &amp; Hospitality</a>
+          <a href="../vera-journal/VeraJournal.html" class="font-body text-body-sm text-warm-ivory/80 hover:text-warm-ivory">Plant Care Journal</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md uppercase text-sand-beige mb-1">Enquiries</span>
+          <a href="../vera-enquiry/VeraEnquiry.html" class="font-body text-body-sm text-warm-ivory/80 hover:text-warm-ivory">Review Enquiry Bag</a>
+          <p class="font-body text-body-sm text-warm-ivory/60">© 2026 VÉRA Botanical</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <dialog id="product-detail-modal" aria-labelledby="detail-title" class="bg-light-surface text-light-on-surface border border-light-outline-variant rounded w-full max-w-3xl p-0 m-auto backdrop:bg-charcoal/50">
+    <div class="grid grid-cols-1 md:grid-cols-2">
+      <div class="aspect-[3/4] bg-light-surface-container">
+        <img id="detail-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCy8MZ4nxqwAl0IQNw0m28s6_8BTbcscWNHSg_XUSY5d8aDz7YexgIbxAZr75f9Grcu3ChzLrlUkOtUJ3u6tDtRlaJKl2Kf0Ttb3jK1bUvYUt_Bp8zXSMvwkSAdZuy5dTlyst0cfwlVrE0WmNgaj5W39AlfSMFFH2_O4lJzfygimgEjdiMF6XsU-xSCTRVcQG_iufgPw841ZeqyNvFyBtCflcImSTu4UJ-vz2gmWTKhK0-HNMvploJNIgs9bg" alt class="w-full h-full object-cover" data-stitch-original-src="de489f5dfecda2e1===../../images/cat_indoor_plants.jpg">
+      </div>
+      <div class="p-6 md:p-8 flex flex-col justify-between gap-5">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <span id="detail-cat" class="font-label text-label-md uppercase text-light-on-surface-variant">Category</span>
+            <button id="btn-close-detail" type="button" aria-label="Close detail" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <h2 id="detail-title" class="font-headline text-headline-md text-light-on-surface">Product Name</h2>
+          <p id="detail-price" class="font-body text-title-lg text-light-primary tabular-nums">$95</p>
+          <p id="detail-desc" class="font-body text-body-md text-light-on-surface-variant"></p>
+
+          <dl class="grid grid-cols-2 gap-3 py-4 border-y border-light-outline-variant text-body-sm">
+            <div><dt class="font-label text-label-sm uppercase text-light-on-surface-variant">Light</dt><dd id="detail-light" class="font-body text-light-on-surface"></dd></div>
+            <div><dt class="font-label text-label-sm uppercase text-light-on-surface-variant">Watering</dt><dd id="detail-water" class="font-body text-light-on-surface"></dd></div>
+            <div><dt class="font-label text-label-sm uppercase text-light-on-surface-variant">Maintenance</dt><dd id="detail-care" class="font-body text-light-on-surface"></dd></div>
+            <div><dt class="font-label text-label-sm uppercase text-light-on-surface-variant">Specifications</dt><dd id="detail-spec" class="font-body text-light-on-surface"></dd></div>
+          </dl>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <input id="detail-note" type="text" placeholder="Optional note (e.g. planter finish, room placement)" class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+          <button id="detail-add-btn" type="button" class="w-full py-3.5 px-6 rounded bg-light-primary text-light-on-primary font-label text-label-lg uppercase hover:bg-charcoal transition-colors">
+            Add to Enquiry Bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="de489f5dfecda2e1===../../images/cat_indoor_plants.jpg|||dc25cd44be0f8cfa===../../images/plant_snake.jpg|||e05e30df1cff9e32===../../images/space_bedroom.jpg|||176aee7b1529399e===../../images/space_workspace.jpg|||0fc04b63d7ce07ce===../../images/collection_tropical.jpg|||b153513ce09e80e1===../../images/collection_minimalist.jpg|||d1dfbc2a2ff4d057===../../images/plant_fiddle_leaf.jpg|||bf47b18ceefe96a9===../../images/space_kitchen_bath.jpg|||0fc04b63d7ce07ce===../../images/collection_tropical.jpg|||1134f6a5e7578c45===../../images/plant_calathea.jpg|||01b9997311775a9a===../../images/cat_succulents.jpg|||01b9997311775a9a===../../images/cat_succulents.jpg|||01b9997311775a9a===../../images/cat_succulents.jpg|||01b9997311775a9a===../../images/cat_succulents.jpg|||6aee6dd20ba86944===../../images/cat_planters.jpg|||6aee6dd20ba86944===../../images/cat_planters.jpg|||6aee6dd20ba86944===../../images/cat_planters.jpg|||6aee6dd20ba86944===../../images/cat_planters.jpg|||6aee6dd20ba86944===../../images/cat_planters.jpg|||364eb57e3d81f496===../../images/cat_hanging_plants.jpg|||181ff57109c7948b===../../images/space_balcony.jpg|||364eb57e3d81f496===../../images/cat_hanging_plants.jpg|||364eb57e3d81f496===../../images/cat_hanging_plants.jpg|||364eb57e3d81f496===../../images/cat_hanging_plants.jpg|||90d421f0c4dac2db===../../images/cat_accessories.jpg|||be2cdd1b0d7d6346===../../images/journal_watering.jpg|||90d421f0c4dac2db===../../images/cat_accessories.jpg|||90d421f0c4dac2db===../../images/cat_accessories.jpg|||90d421f0c4dac2db===../../images/cat_accessories.jpg|||90d421f0c4dac2db===../../images/cat_accessories.jpg|||2fcfb5de070c9a76===../../images/cat_terrariums.jpg|||2fcfb5de070c9a76===../../images/cat_terrariums.jpg|||3c137a7f4842ab3c===../../images/collection_little_corner.jpg">
+    (function () {
+      const PRODUCTS = [
+        // INDOOR PLANTS (10)
+        { name: 'Monstera Deliciosa', cat: 'Indoor Plants', price: '$95', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCy8MZ4nxqwAl0IQNw0m28s6_8BTbcscWNHSg_XUSY5d8aDz7YexgIbxAZr75f9Grcu3ChzLrlUkOtUJ3u6tDtRlaJKl2Kf0Ttb3jK1bUvYUt_Bp8zXSMvwkSAdZuy5dTlyst0cfwlVrE0WmNgaj5W39AlfSMFFH2_O4lJzfygimgEjdiMF6XsU-xSCTRVcQG_iufgPw841ZeqyNvFyBtCflcImSTu4UJ-vz2gmWTKhK0-HNMvploJNIgs9bg', light: 'Bright indirect', water: 'Weekly', care: 'Easy', spec: 'Height 70–90cm · 24cm pot', petSafe: false, desc: 'Iconic fenestrated foliage that brings sculptural tropical calm to sunlit living spaces.' },
+        { name: 'Snake Plant', cat: 'Indoor Plants', price: '$68', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBtk5GwuWn5GTPLDbTFItCAkSGEN7rF-_yyJmTI9F-tkjVD0ICS6cpmkVQxvOeHBxFEd-qRZZIz6IzbjBl7FyPoSfalzLPT1ugB7QUoubnChVFfc7JOth66GCkkkD8jh2NoK2PzSsj_L_ldVZE0ZxO6mzs0baRz5ndZhN8GKIuXpT-jKecYzyScZd1jcHkWyfeZzOdpnQfwFD3R6qE8tO_xFLIJMBJAJZNvD6BKVMR8oaH05x8M', light: 'Low to bright', water: 'Bi-weekly', care: 'Easy', spec: 'Height 55–70cm · 20cm pot', petSafe: false, desc: 'Architectural upright blades prized for resilience in low-light rooms and bedrooms.' },
+        { name: 'Peace Lily', cat: 'Indoor Plants', price: '$62', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBAMpupZC55eki4VNHNciKBW-4Dz9DWE-q06KBabn1MyYEz4oLJmM29ng7b91Jzx0l--hgIiSJOuo1PBKHf5GH0OlC03aNPcEXM8VlevPRiXuSSQcincRFyF8BPQThF_Upjb7i2WLyF1csIJJN4X0RbhDhyGcn4p5VMUVd8DpA25TUyGy7fyquuEegVTp_dJNf3EDapyjrC9zLOUGl8D0aBw9X_baPl0a0PgB46JIKGCUkzQtOHfcY_', light: 'Low to medium', water: 'Weekly', care: 'Easy', spec: 'Height 45–60cm · 18cm pot', petSafe: false, desc: 'Graceful ivory spathes above glossy deep-green leaves, ideal for quiet bedrooms.' },
+        { name: 'ZZ Plant', cat: 'Indoor Plants', price: '$64', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDC7aZg2C8YUcOvCAJLrMFqNZZTwf_s6ljMpZFj3MDyRBr8S9l9wKXRzHoRjzzqJJTQy694FAr3Zg3YbVtqVpt7LkZ3tlbDcnRATcijPmzUBYcNR8hHUi2xBewuYDEfcBqY6gY4_cP0NjkVPA0SEULUcSadBfwrci4oDRuPAFFgQ5AMZS7k3DRSFnnkTduPB-g46dTCX9MyAZIECog62if4g39U4918XMwwDUsM_M6FvxT0NMuipJ_ZB3Y', light: 'Low to medium', water: 'Every 2–3 weeks', care: 'Easy', spec: 'Height 50–65cm · 20cm pot', petSafe: false, desc: 'Waxy architectural stems that thrive in shaded corners and modern offices.' },
+        { name: 'Areca Palm', cat: 'Indoor Plants', price: '$110', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBKqZn0R6kmwSaMVgi-yOKfRiPDsAgO-Y2AOBNzxfU1bs2ZrOnmIkFjeZomP1Lqctc39E2nlzu6LBlNRwVbYX3fLr-o2ZtqTZbvbUd12Gc_ZZN2b1XlLXpIkqqd6FNY4KM4IYYfA3Z50raA6sXibhtN2B9UFmorNecmqn-5X2qAMuxFTBNL9f1lGzMmPPwLf_tyRPovcxJUkSYMBBWgwvvB28tYESNmZwpA4YXrKKN6itbNedlBph3Y89Eru0pS', light: 'Bright indirect', water: 'Weekly', care: 'Easy', spec: 'Height 110–130cm · 28cm pot', petSafe: true, desc: 'Feathery, airy fronds that soften architectural corners with gentle movement.' },
+        { name: 'Rubber Plant', cat: 'Indoor Plants', price: '$88', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCSq9uHkad3-BHGgM3vLgwP0HJy6RGpD_HufcdUzOKLC2oCpFFPtTB8snx3OAfAXL_K4IHbdyUJGKT57MBe1Tpy-CNrhrbeH_08swOerYuph7RLhQyZRxgKiMMZn1NfnM9cXDIzvGIx_jQalqWx7QSbF4UIyaUG_fzk2HxtRktSA8_NDSPmrw-CRmZX8W_ronbqzGvGGLCrQyAj5e_2Wa9Wv68fCCq3dZxaG8jad2nckFeyaVWtEPeNiZ9R3yGdc2s', light: 'Medium to bright', water: 'Weekly', care: 'Easy', spec: 'Height 80–100cm · 24cm pot', petSafe: false, desc: 'Broad, satin-sheen foliage in deep botanical tones for minimalist interiors.' },
+        { name: 'Fiddle Leaf Fig', cat: 'Indoor Plants', price: '$165', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDoBlVkuvzcYqGmzOzzeQI_W2HcmHjr1DLHfee0lMoCQfijPAizRxtgRdLL6uNFJsmFCKg6CfvqI-3cz449pNPF3ip9b7XIxbvvEeYHqgUW6_fDOLAw2K_KZ8t0jjGGR2fFkEtrldjXU6QKq4TYDUarvJxawVFkcSfao0hU1PqFZ-BeaLBEoTKlJ1PxuZ3e93XG6pyhZ_n7AFKtFC6B5pUyLy9M_gPnLRWOV51jhn51AN3XDhS_F_MCwC-BVw', light: 'Bright filtered', water: 'Weekly', care: 'Moderate', spec: 'Height 140–170cm · 30cm pot', petSafe: false, desc: 'Statement indoor tree with violin-shaped leaves, suited to bright living rooms.' },
+        { name: 'Pothos', cat: 'Indoor Plants', price: '$45', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDTkfoU9JcnqTFr1T8Na7uBXx5HebVc6SMyYnnaP2JncEhgy6wyA_BmU3hCweb71ocl7vbG8h98V0P0O4Wi-kbpEGXBFZHdXejXyvqRVe5MBgjDGiSDpDEvPtqxcn_qk32haU4RP4CVbMMPHwklwozzwVHPYvK_ZPGgBk0ezb0h5sYdBVp2yXLi5RHDFK_RIi1zk7FI-5jkPUbUdPxi7nFyCDOcuJ5SudI9KFW66MYobAsdUC-ZWWf5wsAJS9U', light: 'Low to bright', water: 'Weekly', care: 'Easy', spec: 'Trailing 40–60cm · 16cm pot', petSafe: false, desc: 'Heart-shaped trailing foliage that adapts effortlessly to shelves and credenzas.' },
+        { name: 'Philodendron', cat: 'Indoor Plants', price: '$72', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBKqZn0R6kmwSaMVgi-yOKfRiPDsAgO-Y2AOBNzxfU1bs2ZrOnmIkFjeZomP1Lqctc39E2nlzu6LBlNRwVbYX3fLr-o2ZtqTZbvbUd12Gc_ZZN2b1XlLXpIkqqd6FNY4KM4IYYfA3Z50raA6sXibhtN2B9UFmorNecmqn-5X2qAMuxFTBNL9f1lGzMmPPwLf_tyRPovcxJUkSYMBBWgwvvB28tYESNmZwpA4YXrKKN6itbNedlBph3Y89Eru0pS', light: 'Medium indirect', water: 'Weekly', care: 'Easy', spec: 'Height 50–70cm · 20cm pot', petSafe: false, desc: 'Velvet-toned leaves with lush habit for warm, layered interior styling.' },
+        { name: 'Calathea Orbifolia', cat: 'Indoor Plants', price: '$78', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCnvjD0bwSvVH7lUaFhR9FKQlFv2oF0P2fPOvouNrZobTnsO32GPhAXQky9exzqJpm9Oli42XBvkw679G8i0H7kTG-Tj5kUfW04ZafWDE-Ms__N0ADtyit39gxL4OczaFjT3Pe38tHR3nnWwus4tJXS76aPo6kuf-W0aiShO2YnjjwzmOF2k23SCFiRAoZ4z6JpFI7KJuoe2p3SHYvYNq55D-KQIwCBThnlrv_WvDafro1UEkpDqbtC', light: 'Medium indirect', water: 'Twice weekly', care: 'Moderate', spec: 'Height 45–55cm · 22cm pot', petSafe: true, desc: 'Broad silver-striped leaves that fold gently at dusk; verified pet-friendly.' },
+        // SUCCULENTS & CACTI (4)
+        { name: 'Aloe Vera', cat: 'Succulents & Cacti', price: '$38', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCiLC2EymH-ktwzrazQVn3oMwJg4qEltS-0LFAOsvLMKVQw0Wo3n8E38-EBq_BJXgkDfid30uF6i-iUp6JJrD5k8nVWPUj8qu5WnD3WVaa2dUjJojrOVO42m6STAvRKSNQP62kVh9loKODrcQSukwcF2zBxh9xYyhT1fngEio9Rhko0aRA-eGQEXqQM_WUxrSltnSc1Fwk5gB0bXOp1ZgCzvq7AHRnEaHx47GJhy3qS-Ja037aVtbk5ag', light: 'Bright direct', water: 'Every 2–3 weeks', care: 'Easy', spec: 'Height 30–40cm · 14cm pot', petSafe: false, desc: 'Sculptural rosette succulent in breathable terracotta for sunny sills.' },
+        { name: 'Echeveria', cat: 'Succulents & Cacti', price: '$32', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCiLC2EymH-ktwzrazQVn3oMwJg4qEltS-0LFAOsvLMKVQw0Wo3n8E38-EBq_BJXgkDfid30uF6i-iUp6JJrD5k8nVWPUj8qu5WnD3WVaa2dUjJojrOVO42m6STAvRKSNQP62kVh9loKODrcQSukwcF2zBxh9xYyhT1fngEio9Rhko0aRA-eGQEXqQM_WUxrSltnSc1Fwk5gB0bXOp1ZgCzvq7AHRnEaHx47GJhy3qS-Ja037aVtbk5ag', light: 'Bright direct', water: 'Every 2 weeks', care: 'Easy', spec: 'Diameter 15cm · Low dish', petSafe: true, desc: 'Symmetrical sage-toned rosette; verified pet-friendly for tabletops.' },
+        { name: 'Jade Plant', cat: 'Succulents & Cacti', price: '$48', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCiLC2EymH-ktwzrazQVn3oMwJg4qEltS-0LFAOsvLMKVQw0Wo3n8E38-EBq_BJXgkDfid30uF6i-iUp6JJrD5k8nVWPUj8qu5WnD3WVaa2dUjJojrOVO42m6STAvRKSNQP62kVh9loKODrcQSukwcF2zBxh9xYyhT1fngEio9Rhko0aRA-eGQEXqQM_WUxrSltnSc1Fwk5gB0bXOp1ZgCzvq7AHRnEaHx47GJhy3qS-Ja037aVtbk5ag', light: 'Bright light', water: 'Every 2 weeks', care: 'Easy', spec: 'Height 30–45cm · 16cm pot', petSafe: false, desc: 'Woody-stemmed succulent with thick oval leaves and bonsai-like poise.' },
+        { name: 'Cactus Varieties', cat: 'Succulents & Cacti', price: 'Request a Quote', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCiLC2EymH-ktwzrazQVn3oMwJg4qEltS-0LFAOsvLMKVQw0Wo3n8E38-EBq_BJXgkDfid30uF6i-iUp6JJrD5k8nVWPUj8qu5WnD3WVaa2dUjJojrOVO42m6STAvRKSNQP62kVh9loKODrcQSukwcF2zBxh9xYyhT1fngEio9Rhko0aRA-eGQEXqQM_WUxrSltnSc1Fwk5gB0bXOp1ZgCzvq7AHRnEaHx47GJhy3qS-Ja037aVtbk5ag', light: 'Full sun', water: 'Monthly', care: 'Easy', spec: 'Assorted 25–90cm specimens', petSafe: false, desc: 'Architectural desert specimens curated for sunlit balconies and ateliers.' },
+        // PLANTERS (5)
+        { name: 'Ceramic Pots', cat: 'Planters', price: '$55', img: 'https://lh3.googleusercontent.com/aida/ALJJyrATWZDH5WElgkmkKeEijLrLs9iRh3Og7GoQjt08oVR129Kx0soeTQ-g1n_9c2F8mGk9aUTdUkgcriT4xaG0uabIF-On6v4Zj5h6tX-S43Wxak_WlL1wgEb_d-lSBe0kYyKw_nPuz5uv-ljwgk9Z8tTvl8pB_zSgQEte24SUkvE0jhajqQop1zAOPfouRHz4DycwuodW3YolhIdo0Dyk5mTMLYwxQXCBlfeA6GxOVtV4xpLguLJHkg', light: 'N/A', water: 'Drainage hole', care: 'Easy', spec: 'Matte glaze · 16–30cm', petSafe: true, desc: 'Wheel-thrown matte stoneware vessels in Warm Ivory and Sand Beige.' },
+        { name: 'Terracotta Pots', cat: 'Planters', price: '$42', img: 'https://lh3.googleusercontent.com/aida/ALJJyrATWZDH5WElgkmkKeEijLrLs9iRh3Og7GoQjt08oVR129Kx0soeTQ-g1n_9c2F8mGk9aUTdUkgcriT4xaG0uabIF-On6v4Zj5h6tX-S43Wxak_WlL1wgEb_d-lSBe0kYyKw_nPuz5uv-ljwgk9Z8tTvl8pB_zSgQEte24SUkvE0jhajqQop1zAOPfouRHz4DycwuodW3YolhIdo0Dyk5mTMLYwxQXCBlfeA6GxOVtV4xpLguLJHkg', light: 'N/A', water: 'Breathable clay', care: 'Easy', spec: 'Natural aged clay · 14–32cm', petSafe: true, desc: 'Porous unglazed terracotta that regulates root moisture naturally.' },
+        { name: 'Concrete Planters', cat: 'Planters', price: '$75', img: 'https://lh3.googleusercontent.com/aida/ALJJyrATWZDH5WElgkmkKeEijLrLs9iRh3Og7GoQjt08oVR129Kx0soeTQ-g1n_9c2F8mGk9aUTdUkgcriT4xaG0uabIF-On6v4Zj5h6tX-S43Wxak_WlL1wgEb_d-lSBe0kYyKw_nPuz5uv-ljwgk9Z8tTvl8pB_zSgQEte24SUkvE0jhajqQop1zAOPfouRHz4DycwuodW3YolhIdo0Dyk5mTMLYwxQXCBlfeA6GxOVtV4xpLguLJHkg', light: 'N/A', water: 'Sealed interior', care: 'Easy', spec: 'Architectural cast · 24–40cm', petSafe: true, desc: 'Monolithic mineral planters for statement trees and commercial lobbies.' },
+        { name: 'Minimalist Planters', cat: 'Planters', price: '$64', img: 'https://lh3.googleusercontent.com/aida/ALJJyrATWZDH5WElgkmkKeEijLrLs9iRh3Og7GoQjt08oVR129Kx0soeTQ-g1n_9c2F8mGk9aUTdUkgcriT4xaG0uabIF-On6v4Zj5h6tX-S43Wxak_WlL1wgEb_d-lSBe0kYyKw_nPuz5uv-ljwgk9Z8tTvl8pB_zSgQEte24SUkvE0jhajqQop1zAOPfouRHz4DycwuodW3YolhIdo0Dyk5mTMLYwxQXCBlfeA6GxOVtV4xpLguLJHkg', light: 'N/A', water: 'Saucer included', care: 'Easy', spec: 'Cylindrical matte · 18–26cm', petSafe: true, desc: 'Clean-lined vessels engineered to keep focus on botanical silhouettes.' },
+        { name: 'Self-Watering Pots', cat: 'Planters', price: '$68', img: 'https://lh3.googleusercontent.com/aida/ALJJyrATWZDH5WElgkmkKeEijLrLs9iRh3Og7GoQjt08oVR129Kx0soeTQ-g1n_9c2F8mGk9aUTdUkgcriT4xaG0uabIF-On6v4Zj5h6tX-S43Wxak_WlL1wgEb_d-lSBe0kYyKw_nPuz5uv-ljwgk9Z8tTvl8pB_zSgQEte24SUkvE0jhajqQop1zAOPfouRHz4DycwuodW3YolhIdo0Dyk5mTMLYwxQXCBlfeA6GxOVtV4xpLguLJHkg', light: 'N/A', water: 'Reservoir base', care: 'Easy', spec: 'Sub-irrigation · 18–24cm', petSafe: true, desc: 'Discreet internal reservoir delivering steady hydration for up to 14 days.' },
+        // HANGING PLANTS (5)
+        { name: 'String of Pearls', cat: 'Hanging Plants', price: '$54', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDPXUXVqwNhYz3Q3SELjH3kbD7AjBe0lzSr5eg3cOUWcM26maq8Ix3hLNU0sqKh6cZQhXazxmgxZre-fiSdTdOAfkcwdObyBi4SFAvcQRhAuWxBX26_7itYeXfQGaoG8Cd6YMIn_bDstLqWR9cyrRgePMMfWspwkbaFRonkIy3wLaHWCxqR-ootBAv8icmB8Qr1X1Ap1WBG2oIjMGk8DguDYEeOiLS-DMfhV7k0xZcdz0m9ZSJJY1r5U7Xw7IA', light: 'Bright indirect', water: 'Bi-weekly', care: 'Moderate', spec: 'Cascading 50cm · 16cm hanger', petSafe: false, desc: 'Delicate beaded strands cascading from a matte ivory ceramic vessel.' },
+        { name: 'English Ivy', cat: 'Hanging Plants', price: '$44', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBqCPuDE_zrshOQuSiBXxscw4SU9kopS3LTD_KI3aTx5ihFmOlTs2I3-v-NKeuaxb1UPmDRtJ6tpcmKkOvjmJY46WuSJZJV1h2BDrgnx6_U_gNrLVvlCFChoL3YXqxpyBQwh_oI4bzVNkpLgNsU3RI-V7diakJ5wD7r2k4RMNTpd6EjIUGHY7U86felZ480mBcfw0aE1PjX-4TVQ2hY48mFOQUsWqvNOG37KespQhsmREsBseY-XHEF', light: 'Medium to bright', water: 'Weekly', care: 'Easy', spec: 'Trailing 60cm · 16cm pot', petSafe: false, desc: 'Classic trailing foliage suited to elevated shelves and sheltered balconies.' },
+        { name: 'Spider Plant', cat: 'Hanging Plants', price: '$42', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDPXUXVqwNhYz3Q3SELjH3kbD7AjBe0lzSr5eg3cOUWcM26maq8Ix3hLNU0sqKh6cZQhXazxmgxZre-fiSdTdOAfkcwdObyBi4SFAvcQRhAuWxBX26_7itYeXfQGaoG8Cd6YMIn_bDstLqWR9cyrRgePMMfWspwkbaFRonkIy3wLaHWCxqR-ootBAv8icmB8Qr1X1Ap1WBG2oIjMGk8DguDYEeOiLS-DMfhV7k0xZcdz0m9ZSJJY1r5U7Xw7IA', light: 'Medium indirect', water: 'Weekly', care: 'Easy', spec: 'Arching 35cm · 16cm hanger', petSafe: true, desc: 'Variegated arching blades with graceful offshoots; verified pet-friendly.' },
+        { name: 'Boston Fern', cat: 'Hanging Plants', price: '$52', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDPXUXVqwNhYz3Q3SELjH3kbD7AjBe0lzSr5eg3cOUWcM26maq8Ix3hLNU0sqKh6cZQhXazxmgxZre-fiSdTdOAfkcwdObyBi4SFAvcQRhAuWxBX26_7itYeXfQGaoG8Cd6YMIn_bDstLqWR9cyrRgePMMfWspwkbaFRonkIy3wLaHWCxqR-ootBAv8icmB8Qr1X1Ap1WBG2oIjMGk8DguDYEeOiLS-DMfhV7k0xZcdz0m9ZSJJY1r5U7Xw7IA', light: 'Medium humid', water: 'Twice weekly', care: 'Moderate', spec: 'Full frond 45cm · 18cm pot', petSafe: true, desc: 'Feathery fronds thriving in humid bathrooms and shaded conservatories; pet-safe.' },
+        { name: 'Trailing Pothos', cat: 'Hanging Plants', price: '$48', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDPXUXVqwNhYz3Q3SELjH3kbD7AjBe0lzSr5eg3cOUWcM26maq8Ix3hLNU0sqKh6cZQhXazxmgxZre-fiSdTdOAfkcwdObyBi4SFAvcQRhAuWxBX26_7itYeXfQGaoG8Cd6YMIn_bDstLqWR9cyrRgePMMfWspwkbaFRonkIy3wLaHWCxqR-ootBAv8icmB8Qr1X1Ap1WBG2oIjMGk8DguDYEeOiLS-DMfhV7k0xZcdz0m9ZSJJY1r5U7Xw7IA', light: 'Low to bright', water: 'Weekly', care: 'Easy', spec: 'Cascading 70cm · 18cm hanger', petSafe: false, desc: 'Effortless trailing vines that frame bookshelves and tall windows.' },
+        // ACCESSORIES (6)
+        { name: 'Plant Stands', cat: 'Accessories', price: '$92', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAEdZEFrjRe5hZE6decHarjoPsyIiCwv5fyNEU-kaNco7QFJWdyU-N124aNzue35IGPaJB8BxME6pvvgjBuw6FLMp8djsyxUvZX3dxlfn2CFxbwsSFDYrASafHpiWnK1U4gccw9SW33qxRhc_khDEsRRgmG9UGhexvRw_MxGk0M9Ff-EHcimhP0hIZDH23QZMgBB4veBSS26K5Jrsbzj_eA_Mqsvd6v9nHsvb-3nK-aAVi9ptKy400l53o', light: 'N/A', water: 'N/A', care: 'Easy', spec: 'Solid walnut & powder-coated steel', petSafe: true, desc: 'Elevated architectural plinths that bring floor specimens closer to window light.' },
+        { name: 'Watering Cans', cat: 'Accessories', price: '$58', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCFGz2QDOP9vqyCmyStEBVOF6JSkhuqntJmDrOJUgPpzmJ1SPIon9IExNYY-nJlX8iqUu5EB8qQ_0NuGROv7k3uddo1VilbE1NzXRDtWnknVoVwjIcUlh6Z_5blzHsWM3bmrfoDvtuVmb4uqvcJDGYLc3SzB9amW7q8HpSr90RNsmWdLlBWSogS_tuLnYyi7UFVL-I9G0eMp5SoYuxcMBLN68Auhq3ae5cm8_hWjIwM5TUYlI32vGvc5uo', light: 'N/A', water: '900ml capacity', care: 'Easy', spec: 'Brushed solid brass spout', petSafe: true, desc: 'Precision-balanced long-spout watering can for controlled soil hydration.' },
+        { name: 'Gardening Tools', cat: 'Accessories', price: '$46', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAEdZEFrjRe5hZE6decHarjoPsyIiCwv5fyNEU-kaNco7QFJWdyU-N124aNzue35IGPaJB8BxME6pvvgjBuw6FLMp8djsyxUvZX3dxlfn2CFxbwsSFDYrASafHpiWnK1U4gccw9SW33qxRhc_khDEsRRgmG9UGhexvRw_MxGk0M9Ff-EHcimhP0hIZDH23QZMgBB4veBSS26K5Jrsbzj_eA_Mqsvd6v9nHsvb-3nK-aAVi9ptKy400l53o', light: 'N/A', water: 'N/A', care: 'Easy', spec: 'Carbon steel shears & trowel', petSafe: true, desc: 'Essential indoor pruning and repotting set with oiled ash handles.' },
+        { name: 'Plant Misters', cat: 'Accessories', price: '$34', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAEdZEFrjRe5hZE6decHarjoPsyIiCwv5fyNEU-kaNco7QFJWdyU-N124aNzue35IGPaJB8BxME6pvvgjBuw6FLMp8djsyxUvZX3dxlfn2CFxbwsSFDYrASafHpiWnK1U4gccw9SW33qxRhc_khDEsRRgmG9UGhexvRw_MxGk0M9Ff-EHcimhP0hIZDH23QZMgBB4veBSS26K5Jrsbzj_eA_Mqsvd6v9nHsvb-3nK-aAVi9ptKy400l53o', light: 'N/A', water: '300ml glass', care: 'Easy', spec: 'Smoked glass & brass pump', petSafe: true, desc: 'Fine-mist atomizer for tropical foliage and open terrarium care.' },
+        { name: 'Potting Mix', cat: 'Accessories', price: '$24', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAEdZEFrjRe5hZE6decHarjoPsyIiCwv5fyNEU-kaNco7QFJWdyU-N124aNzue35IGPaJB8BxME6pvvgjBuw6FLMp8djsyxUvZX3dxlfn2CFxbwsSFDYrASafHpiWnK1U4gccw9SW33qxRhc_khDEsRRgmG9UGhexvRw_MxGk0M9Ff-EHcimhP0hIZDH23QZMgBB4veBSS26K5Jrsbzj_eA_Mqsvd6v9nHsvb-3nK-aAVi9ptKy400l53o', light: 'N/A', water: 'Well-draining', care: 'Easy', spec: '5L organic bark & perlite blend', petSafe: true, desc: 'Aerated small-batch substrate formulated for healthy indoor root systems.' },
+        { name: 'Plant Food', cat: 'Accessories', price: '$26', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAEdZEFrjRe5hZE6decHarjoPsyIiCwv5fyNEU-kaNco7QFJWdyU-N124aNzue35IGPaJB8BxME6pvvgjBuw6FLMp8djsyxUvZX3dxlfn2CFxbwsSFDYrASafHpiWnK1U4gccw9SW33qxRhc_khDEsRRgmG9UGhexvRw_MxGk0M9Ff-EHcimhP0hIZDH23QZMgBB4veBSS26K5Jrsbzj_eA_Mqsvd6v9nHsvb-3nK-aAVi9ptKy400l53o', light: 'N/A', water: 'Liquid concentrate', care: 'Easy', spec: '250ml gentle botanical tonic', petSafe: true, desc: 'Balanced slow-release nutrition for steady seasonal leaf growth.' },
+        // TERRARIUMS (3)
+        { name: 'Closed Terrariums', cat: 'Terrariums', price: '$120', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBb1mFOGu_YwSMuRxejvoot8SXTkOw-DZLgNwmFH774_DLAiG-SXbkODqMIqUwLKldNqF0ih-9XFbCpYbn2vs63x84JjvyVHxxZtPPnxYx8DnSzdNaT9Ff0m6FFJqjKRPnVprfdJjZotslF4-kp6FVRXcl_idgkhiFMaGgPpwG27BEv38ajhBOF4Xibo1QDV69drMlkq01d8IkwQzcCkaAySkhZgahZFpqYzwZjHcgy57NFzfdKNfE1TQ', light: 'Indirect light', water: 'Self-sustaining', care: 'Easy', spec: 'Hand-blown glass · 26cm dome', petSafe: true, desc: 'Sealed miniature rainforest with cushion moss and micro-ferns.' },
+        { name: 'Open Terrariums', cat: 'Terrariums', price: '$98', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBb1mFOGu_YwSMuRxejvoot8SXTkOw-DZLgNwmFH774_DLAiG-SXbkODqMIqUwLKldNqF0ih-9XFbCpYbn2vs63x84JjvyVHxxZtPPnxYx8DnSzdNaT9Ff0m6FFJqjKRPnVprfdJjZotslF4-kp6FVRXcl_idgkhiFMaGgPpwG27BEv38ajhBOF4Xibo1QDV69drMlkq01d8IkwQzcCkaAySkhZgahZFpqYzwZjHcgy57NFzfdKNfE1TQ', light: 'Bright indirect', water: 'Every 2 weeks', care: 'Easy', spec: 'Open aperture glass · 22cm', petSafe: true, desc: 'Dry-climate glass vessel curated with architectural succulents and river stone.' },
+        { name: 'Miniature Botanical Gardens', cat: 'Terrariums', price: 'Request a Quote', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD-W-mcY2AGpy_0bGjPhDcSfk_SAl5lXxt1MCwaJOckokXQAP0JcKvvmdy5TVNt7rhhGtJ46mmjAs5sl4XPG_p6E6xHyw4EAD_oPOCRKRReMPkE3xOALDsIOosALDxOO5sN6V51JrUkrzljg7fZN1fwtPH59cv7Ca1G6Qa3i4XpqcMNgOpxLZdHQX_SLQdRbcmDU1JxVPBxsVHn7eyCABgC49kjYU3wyQ2dBSLnEV-YxH_7eUla91dZqr8v1lyfVhF7Qn0', light: 'Indirect light', water: 'Low misting', care: 'Easy', spec: 'Bespoke table centerpiece', petSafe: true, desc: 'Custom-composed living landscapes for dining tables and executive desks.' }
+      ];
+
+      let activeCat = 'All';
+      let query = '';
+      let bag = [];
+      try { bag = JSON.parse(localStorage.getItem('vera_bag') || '[]'); } catch (e) {}
+
+      function updateBagCount() {
+        const el = document.getElementById('bag-count');
+        if (el) el.textContent = '(' + bag.reduce((s, i) => s + i.qty, 0) + ')';
+      }
+
+      function addToBag(item, note) {
+        const existing = bag.find(i => i.name === item.name && (i.note || '') === (note || ''));
+        if (existing) existing.qty++;
+        else bag.push({ name: item.name, price: item.price, variant: item.spec, note: note || '', qty: 1 });
+        try { localStorage.setItem('vera_bag', JSON.stringify(bag)); } catch (e) {}
+        updateBagCount();
+      }
+
+      const grid = document.getElementById('catalogue-grid');
+      const modal = document.getElementById('product-detail-modal');
+      let currentDetail = null;
+
+      function render() {
+        const filtered = PRODUCTS.filter(p =>
+          (activeCat === 'All' || p.cat === activeCat) &&
+          (!query || p.name.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query) || p.light.toLowerCase().includes(query))
+        );
+        grid.innerHTML = filtered.map((p, idx) => `
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded overflow-hidden flex flex-col h-full">
+            <div class="relative aspect-[3/4] bg-light-surface-container overflow-hidden group cursor-pointer open-detail" data-name="${p.name}">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105">
+              ${p.petSafe && (p.cat === 'Indoor Plants' || p.cat === 'Hanging Plants' || p.cat === 'Succulents & Cacti') ? '<span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">Pet-Friendly</span>' : ''}
+            </div>
+            <div class="p-5 flex flex-col gap-3 flex-1 justify-between">
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant">${p.cat}</span>
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="font-headline text-headline-sm text-light-on-surface">${p.name}</h2>
+                  <span class="font-body text-body-md text-light-on-surface tabular-nums shrink-0">${p.price}</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">${p.light} · ${p.water} · ${p.care}</p>
+              </div>
+              <div class="flex gap-2 pt-2">
+                <button type="button" class="open-detail px-3 py-2.5 rounded border border-light-outline-variant text-light-on-surface hover:border-light-primary font-label text-label-sm uppercase" data-name="${p.name}">Details</button>
+                <button type="button" class="quick-add flex-1 py-2.5 px-3 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary font-label text-label-sm uppercase transition-colors" data-name="${p.name}">Add to Bag</button>
+              </div>
+            </div>
+          </article>
+        `).join('') || '<p class="col-span-full font-body text-body-md text-light-on-surface-variant py-12 text-center">No botanical items match your filter.</p>';
+
+        grid.querySelectorAll('.open-detail').forEach(el => el.addEventListener('click', () => {
+          const item = PRODUCTS.find(x => x.name === el.dataset.name);
+          if (!item) return;
+          currentDetail = item;
+          document.getElementById('detail-img').src = item.img;
+          document.getElementById('detail-cat').textContent = item.cat;
+          document.getElementById('detail-title').textContent = item.name;
+          document.getElementById('detail-price').textContent = item.price;
+          document.getElementById('detail-desc').textContent = item.desc;
+          document.getElementById('detail-light').textContent = item.light;
+          document.getElementById('detail-water').textContent = item.water;
+          document.getElementById('detail-care').textContent = item.care;
+          document.getElementById('detail-spec').textContent = item.spec;
+          document.getElementById('detail-note').value = '';
+          modal.showModal();
+        }));
+
+        grid.querySelectorAll('.quick-add').forEach(btn => btn.addEventListener('click', () => {
+          const item = PRODUCTS.find(x => x.name === btn.dataset.name);
+          if (item) {
+            addToBag(item, '');
+            const label = btn.textContent;
+            btn.textContent = 'Added';
+            setTimeout(() => { btn.textContent = label; }, 1200);
+          }
+        }));
+      }
+
+      document.querySelectorAll('.cat-chip').forEach(chip => chip.addEventListener('click', () => {
+        activeCat = chip.dataset.cat;
+        document.querySelectorAll('.cat-chip').forEach(c => {
+          c.setAttribute('aria-pressed', 'false');
+          c.className = 'cat-chip px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:border-light-primary font-label text-label-md transition-colors';
+        });
+        chip.setAttribute('aria-pressed', 'true');
+        chip.className = 'cat-chip px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors';
+        render();
+      }));
+
+      document.getElementById('catalogue-search').addEventListener('input', (e) => {
+        query = e.target.value.trim().toLowerCase();
+        render();
+      });
+
+      document.getElementById('btn-close-detail').addEventListener('click', () => modal.close());
+      document.getElementById('detail-add-btn').addEventListener('click', () => {
+        if (currentDetail) {
+          addToBag(currentDetail, document.getElementById('detail-note').value.trim());
+          modal.close();
+        }
+      });
+
+      updateBagCount();
+      render();
+    })();
+  </script>
+
+
+</body></html>

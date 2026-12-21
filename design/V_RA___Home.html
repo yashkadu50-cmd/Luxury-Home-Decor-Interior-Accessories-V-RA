@@ -1,0 +1,1007 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VÉRA — Bring Nature Home.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="252cdc2d90996f2f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F6F3ED',
+        'sage-green': '#A8B5A0',
+        'forest-green': '#34483A',
+        'sand-beige': '#DED3C3',
+        'earth-brown': '#88735E',
+        'charcoal': '#282B27',
+        'success': '#2E5A3C',
+        'warning': '#94662D',
+        'error': '#A33B2E',
+        'on-error': '#FFFFFF',
+        'light-primary': '#34483A',
+        'light-on-primary': '#F6F3ED',
+        'light-secondary': '#A8B5A0',
+        'light-on-secondary': '#282B27',
+        'light-tertiary': '#88735E',
+        'light-on-tertiary': '#FFFFFE',
+        'light-surface': '#F6F3ED',
+        'light-on-surface': '#282B27',
+        'light-on-surface-variant': '#5A5248',
+        'light-surface-container-low': '#FAF8F4',
+        'light-surface-container': '#EDE7DC',
+        'light-surface-container-high': '#DED3C3',
+        'light-outline': '#88735E',
+        'light-outline-variant': '#DED3C3',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.35px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-hover': '600ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'image-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-secondary selection:text-light-on-secondary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 bg-light-surface/95 border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between gap-6">
+        <!-- Brand Mark -->
+        <a href="#top" class="font-display text-headline-md tracking-widest text-light-on-surface uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <span data-design-text-token="headline-md">VÉRA</span>
+        </a>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-8">
+          <a href="../vera-homepage/VeraHomepage.html" class="font-label text-label-md uppercase text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Home</span>
+          </a>
+          <a href="../vera-catalogue/VeraCatalogue.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Shop Plants</span>
+          </a>
+          <a href="../vera-collections/VeraCollections.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Collections</span>
+          </a>
+          <a href="../vera-journal/VeraJournal.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Plant Care</span>
+          </a>
+          <a href="../vera-about-b2b/VeraAboutB2B.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Our Story</span>
+          </a>
+        </nav>
+
+        <!-- Utility Actions -->
+        <div class="flex items-center gap-2 md:gap-4">
+          <button id="btn-open-search" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Search botanical catalogue" class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+            <span class="hidden xl:inline font-label text-label-md uppercase" data-design-text-token="label-md">Search</span>
+          </button>
+
+          <button id="btn-open-wishlist" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Wishlist" class="relative inline-flex items-center gap-1.5 px-2.5 py-2 rounded-full text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+            <span class="hidden xl:inline font-label text-label-md uppercase" data-design-text-token="label-md">Wishlist</span>
+            <span id="wishlist-count" class="font-label text-label-sm tabular-nums text-light-primary">0</span>
+          </button>
+
+          <button id="btn-open-bag" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md uppercase">Enquiry Bag</span>
+            <span id="bag-count" class="font-label text-label-sm tabular-nums">(0)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Expandable Search Bar -->
+      <div id="search-bar-panel" hidden class="border-t border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-5 md:px-8 py-4 flex items-center gap-4">
+          <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">search</span>
+          <input id="catalogue-search-input" type="search" placeholder="Search plants, planters, terrariums, or care guides..." aria-label="Search botanical catalogue" class="w-full bg-transparent border-0 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0 focus:outline-none">
+          <button id="btn-close-search" type="button" aria-label="Close search" class="p-1.5 rounded-full hover:bg-light-surface-container text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="search-results-strip" hidden class="max-w-7xl mx-auto px-5 md:px-8 pb-4 flex flex-wrap gap-3"></div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 1. HERO SECTION -->
+      <section class="relative min-h-[82vh] flex items-end overflow-hidden bg-charcoal">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCY4NV1h6S4KTS1yCDfKv7RxcfXO3Jim5sV453B23tj0FNQDlSg_kN52PccWec76HL2A489K16IZDaPx7axOkA98CxbhkzttXZYhQ5AW3F_pQoCmHLc27AY05l4RjD3Yk5GwT_vMlo4yEo6fLmi-UvNU9jOTYSfoPOtO34zi_0H7fqMBlZ3AVSs_Pb1VYNtNykDwj7ZXmBvwXOAHrzEJfx8fe4qD-4fYY9Xv2wtshUqaUSWeLGedtrZxbzE" alt="Sunlit luxury minimalist living room styled with Monstera, Fiddle Leaf Fig, and natural ceramic planters" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="52b2aabfb06d6fb9===../../images/hero_living_room.jpg">
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/65 to-charcoal/15"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/45 to-transparent"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-5 md:px-8 py-16 md:py-24">
+          <div class="max-w-2xl flex flex-col gap-6">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-sand-beige">Botanical Lifestyle Showroom</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-warm-ivory uppercase text-balance">
+              BRING NATURE HOME.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-warm-ivory/90 max-w-xl text-pretty">
+              Discover thoughtfully curated greenery and botanical essentials that bring life, character and calm into every space.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#bestsellers" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-8 py-4 rounded bg-warm-ivory text-charcoal uppercase transition-colors duration-state-change hover:bg-sand-beige focus-visible:outline focus-visible:outline-2 focus-visible:outline-warm-ivory">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">EXPLORE PLANTS</span>
+              </a>
+              <button id="btn-open-finder-hero" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-8 py-4 rounded border border-warm-ivory/80 text-warm-ivory bg-charcoal/30 uppercase transition-colors duration-state-change hover:bg-warm-ivory hover:text-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-warm-ivory">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">FIND YOUR GREEN</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SHOP BY CATEGORY -->
+      <section id="categories" class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Catalogue</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Shop by Category</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md">
+            Six curated botanical disciplines—from sculptural indoor specimens to architectural stoneware vessels.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 items-stretch">
+          <a href="#bestsellers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden hover:border-light-primary transition-colors duration-state-change">
+            <div class="aspect-[3/4] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCy8MZ4nxqwAl0IQNw0m28s6_8BTbcscWNHSg_XUSY5d8aDz7YexgIbxAZr75f9Grcu3ChzLrlUkOtUJ3u6tDtRlaJKl2Kf0Ttb3jK1bUvYUt_Bp8zXSMvwkSAdZuy5dTlyst0cfwlVrE0WmNgaj5W39AlfSMFFH2_O4lJzfygimgEjdiMF6XsU-xSCTRVcQG_iufgPw841ZeqyNvFyBtCflcImSTu4UJ-vz2gmWTKhK0-HNMvploJNIgs9bg" alt="Indoor Plants — Monstera in ceramic planter" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="de489f5dfecda2e1===../../images/cat_indoor_plants.jpg">
+            </div>
+            <div class="p-4 flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Indoor Plants</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">10 varieties</span>
+            </div>
+          </a>
+
+          <a href="#bestsellers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden hover:border-light-primary transition-colors duration-state-change">
+            <div class="aspect-[3/4] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCiLC2EymH-ktwzrazQVn3oMwJg4qEltS-0LFAOsvLMKVQw0Wo3n8E38-EBq_BJXgkDfid30uF6i-iUp6JJrD5k8nVWPUj8qu5WnD3WVaa2dUjJojrOVO42m6STAvRKSNQP62kVh9loKODrcQSukwcF2zBxh9xYyhT1fngEio9Rhko0aRA-eGQEXqQM_WUxrSltnSc1Fwk5gB0bXOp1ZgCzvq7AHRnEaHx47GJhy3qS-Ja037aVtbk5ag" alt="Succulents and Cacti in terracotta vessels" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="01b9997311775a9a===../../images/cat_succulents.jpg">
+            </div>
+            <div class="p-4 flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Succulents &amp; Cacti</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">4 varieties</span>
+            </div>
+          </a>
+
+          <a href="#bestsellers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden hover:border-light-primary transition-colors duration-state-change">
+            <div class="aspect-[3/4] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrATWZDH5WElgkmkKeEijLrLs9iRh3Og7GoQjt08oVR129Kx0soeTQ-g1n_9c2F8mGk9aUTdUkgcriT4xaG0uabIF-On6v4Zj5h6tX-S43Wxak_WlL1wgEb_d-lSBe0kYyKw_nPuz5uv-ljwgk9Z8tTvl8pB_zSgQEte24SUkvE0jhajqQop1zAOPfouRHz4DycwuodW3YolhIdo0Dyk5mTMLYwxQXCBlfeA6GxOVtV4xpLguLJHkg" alt="Minimalist stoneware, terracotta and concrete planters" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="6aee6dd20ba86944===../../images/cat_planters.jpg">
+            </div>
+            <div class="p-4 flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Planters</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5 finishes</span>
+            </div>
+          </a>
+
+          <a href="#new-arrivals" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden hover:border-light-primary transition-colors duration-state-change">
+            <div class="aspect-[3/4] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPXUXVqwNhYz3Q3SELjH3kbD7AjBe0lzSr5eg3cOUWcM26maq8Ix3hLNU0sqKh6cZQhXazxmgxZre-fiSdTdOAfkcwdObyBi4SFAvcQRhAuWxBX26_7itYeXfQGaoG8Cd6YMIn_bDstLqWR9cyrRgePMMfWspwkbaFRonkIy3wLaHWCxqR-ootBAv8icmB8Qr1X1Ap1WBG2oIjMGk8DguDYEeOiLS-DMfhV7k0xZcdz0m9ZSJJY1r5U7Xw7IA" alt="Hanging Plants in matte ivory vessel" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="364eb57e3d81f496===../../images/cat_hanging_plants.jpg">
+            </div>
+            <div class="p-4 flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Hanging Plants</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">5 varieties</span>
+            </div>
+          </a>
+
+          <a href="#new-arrivals" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden hover:border-light-primary transition-colors duration-state-change">
+            <div class="aspect-[3/4] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBb1mFOGu_YwSMuRxejvoot8SXTkOw-DZLgNwmFH774_DLAiG-SXbkODqMIqUwLKldNqF0ih-9XFbCpYbn2vs63x84JjvyVHxxZtPPnxYx8DnSzdNaT9Ff0m6FFJqjKRPnVprfdJjZotslF4-kp6FVRXcl_idgkhiFMaGgPpwG27BEv38ajhBOF4Xibo1QDV69drMlkq01d8IkwQzcCkaAySkhZgahZFpqYzwZjHcgy57NFzfdKNfE1TQ" alt="Hand-blown glass closed botanical terrarium" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="2fcfb5de070c9a76===../../images/cat_terrariums.jpg">
+            </div>
+            <div class="p-4 flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Terrariums</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">3 editions</span>
+            </div>
+          </a>
+
+          <a href="#bestsellers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden hover:border-light-primary transition-colors duration-state-change">
+            <div class="aspect-[3/4] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEdZEFrjRe5hZE6decHarjoPsyIiCwv5fyNEU-kaNco7QFJWdyU-N124aNzue35IGPaJB8BxME6pvvgjBuw6FLMp8djsyxUvZX3dxlfn2CFxbwsSFDYrASafHpiWnK1U4gccw9SW33qxRhc_khDEsRRgmG9UGhexvRw_MxGk0M9Ff-EHcimhP0hIZDH23QZMgBB4veBSS26K5Jrsbzj_eA_Mqsvd6v9nHsvb-3nK-aAVi9ptKy400l53o" alt="Brass watering can, plant mister and walnut stand" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="90d421f0c4dac2db===../../images/cat_accessories.jpg">
+            </div>
+            <div class="p-4 flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Accessories</h3>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">6 essentials</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. BESTSELLING PLANTS -->
+      <section id="bestsellers" class="border-t border-light-outline-variant bg-light-surface-container-low py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Signature Specimens</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Bestselling Plants</h2>
+            </div>
+            <button id="btn-open-finder-inline" type="button" class="inline-flex items-center gap-2 text-light-primary hover:text-charcoal transition-colors duration-state-change self-start md:self-auto">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase underline underline-offset-4">Match a plant to your space</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <!-- Card 1: Monstera Deliciosa -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded overflow-hidden flex flex-col h-full">
+              <div class="relative aspect-[3/4] bg-light-surface-container overflow-hidden group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCy8MZ4nxqwAl0IQNw0m28s6_8BTbcscWNHSg_XUSY5d8aDz7YexgIbxAZr75f9Grcu3ChzLrlUkOtUJ3u6tDtRlaJKl2Kf0Ttb3jK1bUvYUt_Bp8zXSMvwkSAdZuy5dTlyst0cfwlVrE0WmNgaj5W39AlfSMFFH2_O4lJzfygimgEjdiMF6XsU-xSCTRVcQG_iufgPw841ZeqyNvFyBtCflcImSTu4UJ-vz2gmWTKhK0-HNMvploJNIgs9bg" alt="Monstera Deliciosa in sand ceramic pot" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="de489f5dfecda2e1===../../images/cat_indoor_plants.jpg">
+                <button type="button" class="wishlist-toggle absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface flex items-center justify-center hover:bg-light-primary hover:text-light-on-primary transition-colors" data-item-name="Monstera Deliciosa" aria-label="Save Monstera Deliciosa to wishlist">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="p-5 flex flex-col gap-3 flex-1 justify-between">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Monstera Deliciosa</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">$95</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Bright indirect · Weekly · Easy care</p>
+                </div>
+                <button type="button" class="add-to-bag-btn w-full py-3 px-4 rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change" data-name="Monstera Deliciosa" data-price="$95" data-variant="24cm Sand Ceramic">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Add to Enquiry Bag</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 2: Fiddle Leaf Fig -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded overflow-hidden flex flex-col h-full">
+              <div class="relative aspect-[3/4] bg-light-surface-container overflow-hidden group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoBlVkuvzcYqGmzOzzeQI_W2HcmHjr1DLHfee0lMoCQfijPAizRxtgRdLL6uNFJsmFCKg6CfvqI-3cz449pNPF3ip9b7XIxbvvEeYHqgUW6_fDOLAw2K_KZ8t0jjGGR2fFkEtrldjXU6QKq4TYDUarvJxawVFkcSfao0hU1PqFZ-BeaLBEoTKlJ1PxuZ3e93XG6pyhZ_n7AFKtFC6B5pUyLy9M_gPnLRWOV51jhn51AN3XDhS_F_MCwC-BVw" alt="Fiddle Leaf Fig specimen in stone pot" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="d1dfbc2a2ff4d057===../../images/plant_fiddle_leaf.jpg">
+                <button type="button" class="wishlist-toggle absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface flex items-center justify-center hover:bg-light-primary hover:text-light-on-primary transition-colors" data-item-name="Fiddle Leaf Fig" aria-label="Save Fiddle Leaf Fig to wishlist">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="p-5 flex flex-col gap-3 flex-1 justify-between">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Fiddle Leaf Fig</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">$165</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Bright filtered · Weekly · Moderate</p>
+                </div>
+                <button type="button" class="add-to-bag-btn w-full py-3 px-4 rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change" data-name="Fiddle Leaf Fig" data-price="$165" data-variant="30cm Architectural Stone">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Add to Enquiry Bag</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 3: Snake Plant Laurentii -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded overflow-hidden flex flex-col h-full">
+              <div class="relative aspect-[3/4] bg-light-surface-container overflow-hidden group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtk5GwuWn5GTPLDbTFItCAkSGEN7rF-_yyJmTI9F-tkjVD0ICS6cpmkVQxvOeHBxFEd-qRZZIz6IzbjBl7FyPoSfalzLPT1ugB7QUoubnChVFfc7JOth66GCkkkD8jh2NoK2PzSsj_L_ldVZE0ZxO6mzs0baRz5ndZhN8GKIuXpT-jKecYzyScZd1jcHkWyfeZzOdpnQfwFD3R6qE8tO_xFLIJMBJAJZNvD6BKVMR8oaH05x8M" alt="Snake Plant in matte charcoal cylinder" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="dc25cd44be0f8cfa===../../images/plant_snake.jpg">
+                <button type="button" class="wishlist-toggle absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface flex items-center justify-center hover:bg-light-primary hover:text-light-on-primary transition-colors" data-item-name="Snake Plant Laurentii" aria-label="Save Snake Plant Laurentii to wishlist">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="p-5 flex flex-col gap-3 flex-1 justify-between">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Snake Plant</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">$68</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Low to bright · Bi-weekly · Easy care</p>
+                </div>
+                <button type="button" class="add-to-bag-btn w-full py-3 px-4 rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change" data-name="Snake Plant" data-price="$68" data-variant="20cm Matte Charcoal">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Add to Enquiry Bag</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 4: Calathea Orbifolia (Verified Pet-Friendly) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded overflow-hidden flex flex-col h-full">
+              <div class="relative aspect-[3/4] bg-light-surface-container overflow-hidden group">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnvjD0bwSvVH7lUaFhR9FKQlFv2oF0P2fPOvouNrZobTnsO32GPhAXQky9exzqJpm9Oli42XBvkw679G8i0H7kTG-Tj5kUfW04ZafWDE-Ms__N0ADtyit39gxL4OczaFjT3Pe38tHR3nnWwus4tJXS76aPo6kuf-W0aiShO2YnjjwzmOF2k23SCFiRAoZ4z6JpFI7KJuoe2p3SHYvYNq55D-KQIwCBThnlrv_WvDafro1UEkpDqbtC" alt="Calathea Orbifolia with striped leaves" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="1134f6a5e7578c45===../../images/plant_calathea.jpg">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">Pet-Friendly</span>
+                <button type="button" class="wishlist-toggle absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface/90 text-light-on-surface flex items-center justify-center hover:bg-light-primary hover:text-light-on-primary transition-colors" data-item-name="Calathea Orbifolia" aria-label="Save Calathea Orbifolia to wishlist">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                </button>
+              </div>
+              <div class="p-5 flex flex-col gap-3 flex-1 justify-between">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Calathea Orbifolia</h3>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">$78</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Medium indirect · Twice weekly · Moderate</p>
+                </div>
+                <button type="button" class="add-to-bag-btn w-full py-3 px-4 rounded bg-light-surface-container text-light-on-surface border border-light-outline-variant hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change" data-name="Calathea Orbifolia" data-price="$78" data-variant="22cm Sand Ceramic">
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Add to Enquiry Bag</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. NEW ARRIVALS -->
+      <section id="new-arrivals" class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Seasonal Editions</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">New Arrivals</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md">
+            Small-batch specimens, trailing vessels, and hand-sealed ecosystems newly acclimated in our conservatory.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article data-component-id="card-arrival" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden flex flex-col h-full">
+            <div class="aspect-[3/4] overflow-hidden bg-light-surface-container group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB8sgkLkOVOymuqL_Fc1gucY0aFCVSxargxU664veaCQntS-frUu_yNCv35fOKZ6caAH7mGNVVRGNG6ACSkeVnmDHl9zjqZJPMZIayf3FbsC0mzmvDLWSewwtAGsX9wyKbDi54h_VxrGwOFwWHyMt6CxXWI_wSgggLpYwAD-vZVxhN1yFjLYuuLoiNvc0xjtO0vVhuWRtebocBvChKvIc7tkXXgx4c8bZ6odVK-h6Ysa2uD3jnliN-Uhdg" alt="Mediterranean Olive Tree in terracotta vessel" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="f593a0fc8ddd46d0===../../images/plant_olive_tree.jpg">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1 justify-between">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Mediterranean Olive Tree</h3>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-primary">Request a Quote</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">Full sun · Allow soil to dry · Aged terracotta</p>
+              </div>
+              <button type="button" class="add-to-bag-btn w-full py-3 px-4 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change" data-name="Mediterranean Olive Tree" data-price="Request a Quote" data-variant="140cm Specimen">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Add to Enquiry Bag</span>
+              </button>
+            </div>
+          </article>
+
+          <article data-component-id="card-arrival" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden flex flex-col h-full">
+            <div class="aspect-[3/4] overflow-hidden bg-light-surface-container group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPXUXVqwNhYz3Q3SELjH3kbD7AjBe0lzSr5eg3cOUWcM26maq8Ix3hLNU0sqKh6cZQhXazxmgxZre-fiSdTdOAfkcwdObyBi4SFAvcQRhAuWxBX26_7itYeXfQGaoG8Cd6YMIn_bDstLqWR9cyrRgePMMfWspwkbaFRonkIy3wLaHWCxqR-ootBAv8icmB8Qr1X1Ap1WBG2oIjMGk8DguDYEeOiLS-DMfhV7k0xZcdz0m9ZSJJY1r5U7Xw7IA" alt="String of Pearls in hanging ivory ceramic pot" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="364eb57e3d81f496===../../images/cat_hanging_plants.jpg">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1 justify-between">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">String of Pearls</h3>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">$54</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">Bright light · Bi-weekly · Matte ivory hanger</p>
+              </div>
+              <button type="button" class="add-to-bag-btn w-full py-3 px-4 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change" data-name="String of Pearls" data-price="$54" data-variant="16cm Hanging Vessel">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Add to Enquiry Bag</span>
+              </button>
+            </div>
+          </article>
+
+          <article data-component-id="card-arrival" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden flex flex-col h-full">
+            <div class="aspect-[3/4] overflow-hidden bg-light-surface-container group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBb1mFOGu_YwSMuRxejvoot8SXTkOw-DZLgNwmFH774_DLAiG-SXbkODqMIqUwLKldNqF0ih-9XFbCpYbn2vs63x84JjvyVHxxZtPPnxYx8DnSzdNaT9Ff0m6FFJqjKRPnVprfdJjZotslF4-kp6FVRXcl_idgkhiFMaGgPpwG27BEv38ajhBOF4Xibo1QDV69drMlkq01d8IkwQzcCkaAySkhZgahZFpqYzwZjHcgy57NFzfdKNfE1TQ" alt="Closed Glass Moss Terrarium" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="2fcfb5de070c9a76===../../images/cat_terrariums.jpg">
+            </div>
+            <div class="p-6 flex flex-col gap-3 flex-1 justify-between">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Closed Moss Terrarium</h3>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">$120</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">Indirect light · Self-sustaining · Hand-blown glass</p>
+              </div>
+              <button type="button" class="add-to-bag-btn w-full py-3 px-4 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-primary hover:text-light-on-primary hover:border-light-primary transition-colors duration-state-change" data-name="Closed Moss Terrarium" data-price="$120" data-variant="Medium Dome">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase">Add to Enquiry Bag</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. PLANTS FOR EVERY SPACE -->
+      <section id="spaces" class="bg-light-primary text-light-on-primary py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-sage-green">Shop by Space</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-warm-ivory">Plants for Every Space</h2>
+            </div>
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Room spaces">
+              <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="space-tab px-4 py-2 rounded-full bg-warm-ivory text-charcoal font-label text-label-md transition-colors" data-space="Living Room">Living Room</button>
+              <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="space-tab px-4 py-2 rounded-full border border-warm-ivory/30 text-warm-ivory hover:border-warm-ivory font-label text-label-md transition-colors" data-space="Bedroom">Bedroom</button>
+              <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="space-tab px-4 py-2 rounded-full border border-warm-ivory/30 text-warm-ivory hover:border-warm-ivory font-label text-label-md transition-colors" data-space="Balcony">Balcony</button>
+              <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="space-tab px-4 py-2 rounded-full border border-warm-ivory/30 text-warm-ivory hover:border-warm-ivory font-label text-label-md transition-colors" data-space="Home Office">Home Office</button>
+              <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="space-tab px-4 py-2 rounded-full border border-warm-ivory/30 text-warm-ivory hover:border-warm-ivory font-label text-label-md transition-colors" data-space="Hospitality">Hospitality Spaces</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <a href="#bestsellers" class="group flex flex-col gap-3">
+              <div class="aspect-[3/4] rounded overflow-hidden bg-charcoal">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdE6-0JEuLXP-rrPBqt9ZljuUtS0qKGrU4A1oZG3WS6NHA8A3lOfFzA0HX_q1nijc30EKPKGNwjIDmZ4U9djaOkGEE9hoiSlAemg38_0YSgP-H-Kk7jRJZ7oCAlw_h_eDG1HGHD1XAVmvGo5QCLiSQGIHSqZM-q5_fQpBnnYhjfGS5GtCfSc_H5Aks6rfY0Wvt0Vyc079vKxyjySsQjCxDys9eNw3IBlZTgC1bC_oiLvy06qqjTlnEtNn9WQ" alt="Living Room styled with architectural greenery" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="763dd1d8f86d1d98===../../images/space_living_room.jpg">
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-warm-ivory">Living Room</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-sand-beige">Fiddle Leaf Fig, Monstera, Areca Palm</p>
+                </div>
+                <span class="material-symbols-outlined text-warm-ivory transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <a href="#bestsellers" class="group flex flex-col gap-3">
+              <div class="aspect-[3/4] rounded overflow-hidden bg-charcoal">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBAMpupZC55eki4VNHNciKBW-4Dz9DWE-q06KBabn1MyYEz4oLJmM29ng7b91Jzx0l--hgIiSJOuo1PBKHf5GH0OlC03aNPcEXM8VlevPRiXuSSQcincRFyF8BPQThF_Upjb7i2WLyF1csIJJN4X0RbhDhyGcn4p5VMUVd8DpA25TUyGy7fyquuEegVTp_dJNf3EDapyjrC9zLOUGl8D0aBw9X_baPl0a0PgB46JIKGCUkzQtOHfcY_" alt="Minimalist bedroom with Peace Lily" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="e05e30df1cff9e32===../../images/space_bedroom.jpg">
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-warm-ivory">Bedroom</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-sand-beige">Peace Lily, Snake Plant, Calathea</p>
+                </div>
+                <span class="material-symbols-outlined text-warm-ivory transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <a href="#new-arrivals" class="group flex flex-col gap-3">
+              <div class="aspect-[3/4] rounded overflow-hidden bg-charcoal">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqCPuDE_zrshOQuSiBXxscw4SU9kopS3LTD_KI3aTx5ihFmOlTs2I3-v-NKeuaxb1UPmDRtJ6tpcmKkOvjmJY46WuSJZJV1h2BDrgnx6_U_gNrLVvlCFChoL3YXqxpyBQwh_oI4bzVNkpLgNsU3RI-V7diakJ5wD7r2k4RMNTpd6EjIUGHY7U86felZ480mBcfw0aE1PjX-4TVQ2hY48mFOQUsWqvNOG37KespQhsmREsBseY-XHEF" alt="Sunlit balcony garden with olive trees and terracotta" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="181ff57109c7948b===../../images/space_balcony.jpg">
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-warm-ivory">Balcony</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-sand-beige">Olive Tree, Aloe Vera, English Ivy</p>
+                </div>
+                <span class="material-symbols-outlined text-warm-ivory transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+
+            <a href="#bestsellers" class="group flex flex-col gap-3">
+              <div class="aspect-[3/4] rounded overflow-hidden bg-charcoal">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDC7aZg2C8YUcOvCAJLrMFqNZZTwf_s6ljMpZFj3MDyRBr8S9l9wKXRzHoRjzzqJJTQy694FAr3Zg3YbVtqVpt7LkZ3tlbDcnRATcijPmzUBYcNR8hHUi2xBewuYDEfcBqY6gY4_cP0NjkVPA0SEULUcSadBfwrci4oDRuPAFFgQ5AMZS7k3DRSFnnkTduPB-g46dTCX9MyAZIECog62if4g39U4918XMwwDUsM_M6FvxT0NMuipJ_ZB3Y" alt="Architectural home office with ZZ plant and pothos" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="176aee7b1529399e===../../images/space_workspace.jpg">
+              </div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-warm-ivory">Home Office</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-sand-beige">ZZ Plant, Trailing Pothos, Terrarium</p>
+                </div>
+                <span class="material-symbols-outlined text-warm-ivory transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CURATED BOTANICAL COLLECTIONS -->
+      <section id="collections" class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Editorial Curations</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Curated Botanical Collections</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-md">
+            Cohesive groupings of plants and vessels composed for specific architectural moods and light conditions.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCSq9uHkad3-BHGgM3vLgwP0HJy6RGpD_HufcdUzOKLC2oCpFFPtTB8snx3OAfAXL_K4IHbdyUJGKT57MBe1Tpy-CNrhrbeH_08swOerYuph7RLhQyZRxgKiMMZn1NfnM9cXDIzvGIx_jQalqWx7QSbF4UIyaUG_fzk2HxtRktSA8_NDSPmrw-CRmZX8W_ronbqzGvGGLCrQyAj5e_2Wa9Wv68fCCq3dZxaG8jad2nckFeyaVWtEPeNiZ9R3yGdc2s" alt="The Minimalist Green Collection" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="b153513ce09e80e1===../../images/collection_minimalist.jpg">
+            </div>
+            <div class="p-6 flex flex-col gap-2 flex-1 justify-between">
+              <div class="flex flex-col gap-2">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">The Minimalist Green Collection</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Architectural silhouettes paired with matte ivory and sand-beige stoneware.</p>
+              </div>
+              <a href="#bestsellers" class="pt-3 inline-flex items-center gap-2 font-label text-label-md uppercase text-light-primary hover:underline underline-offset-4">
+                <span>View Collection</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBKqZn0R6kmwSaMVgi-yOKfRiPDsAgO-Y2AOBNzxfU1bs2ZrOnmIkFjeZomP1Lqctc39E2nlzu6LBlNRwVbYX3fLr-o2ZtqTZbvbUd12Gc_ZZN2b1XlLXpIkqqd6FNY4KM4IYYfA3Z50raA6sXibhtN2B9UFmorNecmqn-5X2qAMuxFTBNL9f1lGzMmPPwLf_tyRPovcxJUkSYMBBWgwvvB28tYESNmZwpA4YXrKKN6itbNedlBph3Y89Eru0pS" alt="Tropical Living Collection" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="0fc04b63d7ce07ce===../../images/collection_tropical.jpg">
+            </div>
+            <div class="p-6 flex flex-col gap-2 flex-1 justify-between">
+              <div class="flex flex-col gap-2">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Tropical Living</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Lush, broad-leaf Monstera, Areca Palm, and Philodendron for bright interiors.</p>
+              </div>
+              <a href="#bestsellers" class="pt-3 inline-flex items-center gap-2 font-label text-label-md uppercase text-light-primary hover:underline underline-offset-4">
+                <span>View Collection</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-light-surface-container group">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_xgo2SVYFsh2KkccQfOpXFXJreSKqgiDX6KDPBPl105s2N9MFQTsrsKu41K8EFoaI17Ytz7339x3kPJCar2uqXxNmUxUckc2f5NMu6Ha3o7JpX_4INuAFjVD2cgTZ7JVfdd_w_eotKN7qy8y2DWGcErMAgSeSZfkyrykUF0pA53XV_cxwkMzPTwjG511KjKvH1fOfySEdh-Lv8hUE4vtEN1PnCgT_im4eGlZUYE1kI0FBlHMDHgRCg5payl0z" alt="Botanical Workspace Collection" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="b979c48e06b0d3ed===../../images/collection_workspace.jpg">
+            </div>
+            <div class="p-6 flex flex-col gap-2 flex-1 justify-between">
+              <div class="flex flex-col gap-2">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Botanical Workspace</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Low-maintenance greenery curated for studios, executive offices, and hospitality lounges.</p>
+              </div>
+              <a href="#bestsellers" class="pt-3 inline-flex items-center gap-2 font-label text-label-md uppercase text-light-primary hover:underline underline-offset-4">
+                <span>View Collection</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. PLANT STYLING INSPIRATION & B2B -->
+      <section id="styling" class="border-y border-light-outline-variant bg-light-surface-container py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6">
+            <div class="aspect-[3/4] rounded overflow-hidden bg-light-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYyfbF3KMp7TgBMF1U3-ybNxKjaAiE2j02AEJRsal22sprmnoAVxbV9Hj8Db-FLHYB4KT65KkzscPFkE2kTrokqOM6nJRfVom07EkOaftNHXy-QWBTiXPF8r6arpzpTYZScKkm7JQOTcp5F8hy8gaxhLijyn4bEmmQErn70uwWuJkELp2JyrS1oBdSpx0QjZqfZjoj_Pmw6LlXEL4d3-vfgRvqY6IQjtTEjKofeURtalL5wA8f75NzsePS3BMNiuo" alt="Layered ceramic planters against warm ivory plaster wall" class="w-full h-full object-cover" data-stitch-original-src="bb3b1bf150e5c3f1===../../images/styling_inspiration_1.jpg">
+            </div>
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Plant Styling Inspiration</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
+              Sculpting with foliage, vessel, and light.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Group specimens in odd-numbered trios—combining an upright focal tree, a mid-height sculptural leaf, and a trailing edge—to anchor quiet architectural corners. For interior designers, architects, hotels, and commercial spaces, our botanical studio provides bespoke styling and bulk specimen sourcing.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-2">
+              <button id="btn-b2b-enquiry" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-7 py-3.5 rounded bg-light-primary text-light-on-primary uppercase hover:bg-charcoal transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Request B2B Consultation</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. PLANT CARE TIPS (JOURNAL) -->
+      <section id="plant-care" class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Plant Care Journal</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              Quiet rituals for thriving indoor greenery.
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Practical, field-tested guidance from our botanists on reading soil moisture, understanding indirect light, and seasonal repotting.
+            </p>
+            <ul class="flex flex-col divide-y divide-light-outline-variant border-y border-light-outline-variant">
+              <li class="py-3.5 flex items-center justify-between gap-4">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Indoor Plant Watering Guide</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">5 MIN READ</span>
+              </li>
+              <li class="py-3.5 flex items-center justify-between gap-4">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Understanding Indirect Sunlight</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">4 MIN READ</span>
+              </li>
+              <li class="py-3.5 flex items-center justify-between gap-4">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Best Indoor Plants for Beginners</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">6 MIN READ</span>
+              </li>
+              <li class="py-3.5 flex items-center justify-between gap-4">
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">How to Repot Indoor Plants</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">5 MIN READ</span>
+              </li>
+            </ul>
+          </div>
+          <div class="lg:col-span-7">
+            <div class="aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFGz2QDOP9vqyCmyStEBVOF6JSkhuqntJmDrOJUgPpzmJ1SPIon9IExNYY-nJlX8iqUu5EB8qQ_0NuGROv7k3uddo1VilbE1NzXRDtWnknVoVwjIcUlh6Z_5blzHsWM3bmrfoDvtuVmb4uqvcJDGYLc3SzB9amW7q8HpSr90RNsmWdLlBWSogS_tuLnYyi7UFVL-I9G0eMp5SoYuxcMBLN68Auhq3ae5cm8_hWjIwM5TUYlI32vGvc5uo" alt="Brushed brass watering can nourishing indoor terracotta planter" class="w-full h-full object-cover" data-stitch-original-src="be2cdd1b0d7d6346===../../images/journal_watering.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. BRAND STORY (ABOUT VÉRA) -->
+      <section id="our-story" class="border-t border-light-outline-variant bg-light-surface-container-low py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-5">
+            <div class="aspect-[3/4] rounded overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_3Fq0gP1bW1s-oCrRBrwCppE9JUgOGOBNJKXi8BEhtfD9KT4aRpQQ4OsW1z9bFNgucKDntNPXnUZcAO3_gdlknfY9WKrP26FQLm5hX9DMZyPfYIdPpk0ZRM1bhogw9y6pJLbQOQjW533j-VVoJEq7QFhSTKHM_Upaq5Hce--LokvHDc7mfaEKHm9s9RHYZCLr7AthsfLJjBgrIqlmaTPgsrrmsPQYNm9tak6LmjBn2ycCo7ABef_zN98Gwa_p" alt="VÉRA botanical atelier workbench with specimen plants and ceramic vessels" class="w-full h-full object-cover" data-stitch-original-src="7ed7e973f084ce62===../../images/brand_story_atelier.jpg">
+            </div>
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Our Story</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-light-on-surface uppercase text-balance">
+              A LITTLE MORE GREEN. A LOT MORE LIFE.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              VÉRA was founded on a quiet conviction: living greenery transforms how a room feels, breathes, and welcomes the people inside it. Every specimen is selected for architectural form and paired with natural-clay or stoneware vessels crafted to age gracefully alongside your home.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+              Rather than automated checkouts, every VÉRA order begins with a conversation—ensuring the plants you bring home are matched to your light, your rhythm, and your space.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. NEWSLETTER SUBSCRIPTION -->
+      <section class="border-t border-light-outline-variant py-16 md:py-20">
+        <div class="max-w-3xl mx-auto px-5 md:px-8 text-center flex flex-col items-center gap-6">
+          <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-light-on-surface-variant">Botanical Dispatch</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+            Seasonal arrivals and quiet care notes.
+          </h2>
+          <form id="newsletter-form" class="w-full max-w-md flex flex-col sm:flex-row gap-3">
+            <input id="newsletter-email" type="email" required placeholder="you@example.com" aria-label="Email address for newsletter" class="flex-1 px-4 py-3 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-7 py-3 rounded bg-light-primary text-light-on-primary uppercase hover:bg-charcoal transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Subscribe</span>
+            </button>
+          </form>
+          <p id="newsletter-status" hidden class="font-body text-body-sm text-success"></p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-warm-ivory py-14 border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
+        <div class="flex flex-col gap-3">
+          <span class="font-display text-headline-md tracking-widest uppercase">VÉRA</span>
+          <p class="font-body text-body-sm text-sand-beige">Bring Nature Home.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md uppercase text-sand-beige mb-1">Catalogue</span>
+          <a href="#categories" class="font-body text-body-sm text-warm-ivory/80 hover:text-warm-ivory">Indoor Plants</a>
+          <a href="#categories" class="font-body text-body-sm text-warm-ivory/80 hover:text-warm-ivory">Planters &amp; Vessels</a>
+          <a href="#new-arrivals" class="font-body text-body-sm text-warm-ivory/80 hover:text-warm-ivory">Terrariums</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md uppercase text-sand-beige mb-1">Services</span>
+          <a href="#spaces" class="font-body text-body-sm text-warm-ivory/80 hover:text-warm-ivory">Shop by Space</a>
+          <a href="#styling" class="font-body text-body-sm text-warm-ivory/80 hover:text-warm-ivory">B2B &amp; Hospitality</a>
+          <a href="#plant-care" class="font-body text-body-sm text-warm-ivory/80 hover:text-warm-ivory">Plant Care Journal</a>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="font-label text-label-md uppercase text-sand-beige mb-1">Showroom</span>
+          <p class="font-body text-body-sm text-warm-ivory/80">Enquiry-based bespoke curation</p>
+          <p class="font-body text-body-sm text-warm-ivory/60">© 2026 VÉRA Botanical</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- INTERACTIVE ENQUIRY BAG DRAWER -->
+  <dialog id="enquiry-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="enquiry-drawer-title" class="bg-light-surface text-light-on-surface border-l border-light-outline-variant w-full max-w-lg min-h-screen p-0 m-0 ml-auto backdrop:bg-charcoal/50">
+    <div class="flex flex-col min-h-screen">
+      <header class="flex items-center justify-between px-6 py-5 border-b border-light-outline-variant bg-light-surface-container-low">
+        <div>
+          <h2 id="enquiry-drawer-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Enquiry Bag</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">No payment required — submit for bespoke consultation</p>
+        </div>
+        <button id="btn-close-bag" type="button" aria-label="Close Enquiry Bag" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-light-surface-container text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-6 flex-1 flex flex-col gap-6 overflow-y-auto">
+        <div id="bag-items-list" class="flex flex-col gap-4"></div>
+
+        <form id="enquiry-form" class="flex flex-col gap-4 pt-4 border-t border-light-outline-variant">
+          <h3 class="font-headline text-title-lg text-light-on-surface">Your Details</h3>
+          <input id="enq-name" type="text" required placeholder="Full Name *" class="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">
+          <input id="enq-email" type="email" required placeholder="Email Address *" class="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="enq-phone" type="tel" required placeholder="Phone / WhatsApp *" class="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">
+            <input id="enq-city" type="text" required placeholder="City *" class="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">
+          </div>
+          <select id="enq-type" class="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">
+            <option value="Personal Home">Personal Home</option>
+            <option value="Balcony Garden">Balcony Garden</option>
+            <option value="Interior Design Project">Interior Design Project</option>
+            <option value="Office / Commercial Space">Office / Commercial Space</option>
+            <option value="Hotel / Hospitality">Hotel / Hospitality</option>
+            <option value="Bulk Plant Enquiry">Bulk Plant Enquiry</option>
+          </select>
+          <textarea id="enq-notes" rows="2" placeholder="Additional requirements or light notes..." class="w-full px-4 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md"></textarea>
+          <button type="submit" class="w-full py-3.5 px-6 rounded bg-light-primary text-light-on-primary font-label text-label-lg uppercase hover:bg-charcoal transition-colors">
+            Submit Consolidated Enquiry
+          </button>
+        </form>
+
+        <div id="enquiry-confirmation" hidden class="p-6 rounded bg-light-surface-container border border-light-outline-variant flex flex-col gap-3 text-center">
+          <span class="material-symbols-outlined text-headline-lg text-success mx-auto" aria-hidden="true">check_circle</span>
+          <h3 class="font-display text-headline-sm text-light-on-surface uppercase">THANK YOU FOR GROWING WITH VÉRA.</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant">Your enquiry has reached our botanical team. We&#39;ll get in touch shortly.</p>
+          <p id="enquiry-ref" class="font-label text-label-sm text-light-primary"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- INTERACTIVE FIND YOUR PLANT DIALOG -->
+  <dialog id="finder-dialog" aria-labelledby="finder-title" class="bg-light-surface text-light-on-surface border border-light-outline-variant rounded w-full max-w-2xl p-0 m-auto backdrop:bg-charcoal/50">
+    <div class="p-6 md:p-8 flex flex-col gap-6">
+      <header class="flex items-center justify-between border-b border-light-outline-variant pb-4">
+        <div>
+          <span class="font-label text-label-md uppercase text-light-on-surface-variant">Signature Discovery</span>
+          <h2 id="finder-title" class="font-headline text-headline-md text-light-on-surface">Find Your Plant</h2>
+        </div>
+        <button id="btn-close-finder" type="button" aria-label="Close Find Your Plant" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md uppercase text-light-on-surface">Available Sunlight</span>
+          <select id="finder-light" class="px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">
+            <option value="Any">Any Light</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="Bright">Bright</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md uppercase text-light-on-surface">Maintenance</span>
+          <select id="finder-care" class="px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant text-body-md">
+            <option value="Any">Any Preference</option>
+            <option value="Easy">Easy</option>
+            <option value="Moderate">Moderate</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="inline-flex items-center gap-2.5 cursor-pointer">
+        <input id="finder-pet" type="checkbox" class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+        <span class="font-body text-body-md text-light-on-surface">Show verified pet-friendly plants only</span>
+      </label>
+
+      <div id="finder-results" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-72 overflow-y-auto pt-2"></div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const CATALOGUE = [
+        { name: 'Monstera Deliciosa', price: '$95', light: 'Bright', care: 'Easy', petSafe: false, water: 'Weekly' },
+        { name: 'Fiddle Leaf Fig', price: '$165', light: 'Bright', care: 'Moderate', petSafe: false, water: 'Weekly' },
+        { name: 'Snake Plant', price: '$68', light: 'Low', care: 'Easy', petSafe: false, water: 'Bi-weekly' },
+        { name: 'Calathea Orbifolia', price: '$78', light: 'Medium', care: 'Moderate', petSafe: true, water: 'Twice weekly' },
+        { name: 'ZZ Plant', price: '$64', light: 'Low', care: 'Easy', petSafe: false, water: 'Every 2-3 weeks' },
+        { name: 'Areca Palm', price: '$110', light: 'Bright', care: 'Easy', petSafe: true, water: 'Weekly' },
+        { name: 'Spider Plant', price: '$42', light: 'Medium', care: 'Easy', petSafe: true, water: 'Weekly' }
+      ];
+
+      let bag = [];
+      let wishlist = [];
+      try {
+        bag = JSON.parse(localStorage.getItem('vera_bag') || '[]');
+        wishlist = JSON.parse(localStorage.getItem('vera_wishlist') || '[]');
+      } catch (e) {}
+
+      function saveState() {
+        try {
+          localStorage.setItem('vera_bag', JSON.stringify(bag));
+          localStorage.setItem('vera_wishlist', JSON.stringify(wishlist));
+        } catch (e) {}
+      }
+
+      const bagCountEl = document.getElementById('bag-count');
+      const wishlistCountEl = document.getElementById('wishlist-count');
+      const bagListEl = document.getElementById('bag-items-list');
+      const drawer = document.getElementById('enquiry-drawer');
+      const finderDialog = document.getElementById('finder-dialog');
+
+      function renderCounts() {
+        const total = bag.reduce((s, i) => s + i.qty, 0);
+        bagCountEl.textContent = '(' + total + ')';
+        wishlistCountEl.textContent = String(wishlist.length);
+      }
+
+      function renderBag() {
+        if (!bag.length) {
+          bagListEl.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant py-4">Your Enquiry Bag is currently empty. Add plants or planters to request a bespoke quote.</p>';
+          return;
+        }
+        bagListEl.innerHTML = bag.map((item, idx) => `
+          <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-headline text-title-md text-light-on-surface">${item.name}</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">${item.variant} · ${item.price}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-idx="${idx}" class="qty-dec w-7 h-7 rounded border border-light-outline-variant text-body-md">-</button>
+                <span class="font-body text-body-md tabular-nums">${item.qty}</span>
+                <button type="button" data-idx="${idx}" class="qty-inc w-7 h-7 rounded border border-light-outline-variant text-body-md">+</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        bagListEl.querySelectorAll('.qty-dec').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.dataset.idx);
+          if (bag[i].qty > 1) bag[i].qty--; else bag.splice(i, 1);
+          saveState(); renderCounts(); renderBag();
+        }));
+        bagListEl.querySelectorAll('.qty-inc').forEach(b => b.addEventListener('click', () => {
+          bag[Number(b.dataset.idx)].qty++;
+          saveState(); renderCounts(); renderBag();
+        }));
+      }
+
+      document.querySelectorAll('.add-to-bag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const name = btn.dataset.name;
+          const existing = bag.find(i => i.name === name);
+          if (existing) existing.qty++;
+          else bag.push({ name, price: btn.dataset.price, variant: btn.dataset.variant, qty: 1 });
+          saveState(); renderCounts(); renderBag();
+          drawer.showModal();
+        });
+      });
+
+      document.querySelectorAll('.wishlist-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const name = btn.dataset.itemName;
+          const idx = wishlist.indexOf(name);
+          if (idx >= 0) wishlist.splice(idx, 1); else wishlist.push(name);
+          saveState(); renderCounts();
+        });
+      });
+
+      document.getElementById('btn-open-bag').addEventListener('click', () => { renderBag(); drawer.showModal(); });
+      document.getElementById('btn-close-bag').addEventListener('click', () => drawer.close());
+      document.getElementById('btn-b2b-enquiry').addEventListener('click', () => {
+        document.getElementById('enq-type').value = 'Interior Design Project';
+        renderBag();
+        drawer.showModal();
+      });
+
+      document.getElementById('enquiry-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ref = 'REF: VERA-' + Math.floor(100000 + Math.random() * 900000);
+        document.getElementById('enquiry-ref').textContent = ref;
+        document.getElementById('enquiry-form').hidden = true;
+        document.getElementById('enquiry-confirmation').hidden = false;
+        bag = []; saveState(); renderCounts(); renderBag();
+      });
+
+      // Find Your Plant
+      function renderFinder() {
+        const light = document.getElementById('finder-light').value;
+        const care = document.getElementById('finder-care').value;
+        const pet = document.getElementById('finder-pet').checked;
+        const matches = CATALOGUE.filter(p =>
+          (light === 'Any' || p.light === light) &&
+          (care === 'Any' || p.care === care) &&
+          (!pet || p.petSafe)
+        );
+        document.getElementById('finder-results').innerHTML = matches.map(p => `
+          <div class="p-4 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+            <div class="flex items-baseline justify-between">
+              <span class="font-headline text-title-md">${p.name}</span>
+              <span class="font-body text-body-sm tabular-nums">${p.price}</span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant">${p.light} light · ${p.water} · ${p.care}</span>
+            ${p.petSafe ? '<span class="font-label text-label-sm text-success">Verified Pet-Friendly</span>' : ''}
+          </div>
+        `).join('') || '<p class="font-body text-body-sm text-light-on-surface-variant">No exact matches—try broadening light or care filters.</p>';
+      }
+
+      ['btn-open-finder-hero', 'btn-open-finder-inline'].forEach(id => {
+        document.getElementById(id).addEventListener('click', () => { renderFinder(); finderDialog.showModal(); });
+      });
+      document.getElementById('btn-close-finder').addEventListener('click', () => finderDialog.close());
+      ['finder-light', 'finder-care', 'finder-pet'].forEach(id => {
+        document.getElementById(id).addEventListener('change', renderFinder);
+      });
+
+      // Search panel
+      const searchPanel = document.getElementById('search-bar-panel');
+      const searchInput = document.getElementById('catalogue-search-input');
+      const searchStrip = document.getElementById('search-results-strip');
+      document.getElementById('btn-open-search').addEventListener('click', () => {
+        searchPanel.hidden = !searchPanel.hidden;
+        if (!searchPanel.hidden) searchInput.focus();
+      });
+      document.getElementById('btn-close-search').addEventListener('click', () => { searchPanel.hidden = true; });
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) { searchStrip.hidden = true; return; }
+        const hits = CATALOGUE.filter(p => p.name.toLowerCase().includes(q));
+        searchStrip.hidden = false;
+        searchStrip.innerHTML = hits.map(p => `<span class="px-3 py-1 rounded-full bg-light-surface border border-light-outline-variant font-body text-body-sm">${p.name} · ${p.price}</span>`).join('') || '<span class="font-body text-body-sm text-light-on-surface-variant">No matching specimens found.</span>';
+      });
+
+      // Space tabs visual toggle
+      document.querySelectorAll('.space-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.space-tab').forEach(t => {
+            t.setAttribute('aria-pressed', 'false');
+            t.className = 'space-tab px-4 py-2 rounded-full border border-warm-ivory/30 text-warm-ivory hover:border-warm-ivory font-label text-label-md transition-colors';
+          });
+          tab.setAttribute('aria-pressed', 'true');
+          tab.className = 'space-tab px-4 py-2 rounded-full bg-warm-ivory text-charcoal font-label text-label-md transition-colors';
+        });
+      });
+
+      // Newsletter
+      document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const st = document.getElementById('newsletter-status');
+        st.textContent = 'Thank you. You are subscribed to VÉRA seasonal botanical dispatches.';
+        st.hidden = false;
+        e.target.reset();
+      });
+
+      renderCounts();
+    })();
+  </script>
+
+
+</body></html>

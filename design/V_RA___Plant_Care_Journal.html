@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Care Journal — VÉRA Botanical</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="252cdc2d90996f2f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F6F3ED',
+        'sage-green': '#A8B5A0',
+        'forest-green': '#34483A',
+        'sand-beige': '#DED3C3',
+        'earth-brown': '#88735E',
+        'charcoal': '#282B27',
+        'success': '#2E5A3C',
+        'warning': '#94662D',
+        'error': '#A33B2E',
+        'on-error': '#FFFFFF',
+        'light-primary': '#34483A',
+        'light-on-primary': '#F6F3ED',
+        'light-secondary': '#A8B5A0',
+        'light-on-secondary': '#282B27',
+        'light-tertiary': '#88735E',
+        'light-on-tertiary': '#FFFFFE',
+        'light-surface': '#F6F3ED',
+        'light-on-surface': '#282B27',
+        'light-on-surface-variant': '#5A5248',
+        'light-surface-container-low': '#FAF8F4',
+        'light-surface-container': '#EDE7DC',
+        'light-surface-container-high': '#DED3C3',
+        'light-outline': '#88735E',
+        'light-outline-variant': '#DED3C3',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.35px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-hover': '600ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'image-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 bg-light-surface/95 border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between gap-6">
+        <a href="../vera-homepage/VeraHomepage.html" class="font-display text-headline-md tracking-widest text-light-on-surface uppercase">VÉRA</a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-8">
+          <a href="../vera-homepage/VeraHomepage.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary">Home</a>
+          <a href="../vera-catalogue/VeraCatalogue.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary">Shop Plants</a>
+          <a href="../vera-collections/VeraCollections.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary">Collections</a>
+          <a href="../vera-journal/VeraJournal.html" class="font-label text-label-md uppercase text-light-primary underline underline-offset-4">Plant Care</a>
+          <a href="../vera-about-b2b/VeraAboutB2B.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary">Our Story</a>
+        </nav>
+        <a href="../vera-enquiry/VeraEnquiry.html" class="inline-flex items-center gap-2 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span class="hidden sm:inline font-label text-label-md uppercase">Enquiry Bag</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl mx-auto w-full px-5 md:px-8 py-12 md:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pb-12 border-b border-light-outline-variant mb-12">
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <span class="font-label text-label-md uppercase text-light-on-surface-variant">Botanical Education</span>
+          <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">Plant Care Journal</h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant">
+            Seven field-tested guides from our horticulturalists—written to help indoor greenery thrive across every season and light condition.
+          </p>
+        </div>
+        <div class="lg:col-span-6 aspect-[4/3] rounded overflow-hidden bg-light-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFGz2QDOP9vqyCmyStEBVOF6JSkhuqntJmDrOJUgPpzmJ1SPIon9IExNYY-nJlX8iqUu5EB8qQ_0NuGROv7k3uddo1VilbE1NzXRDtWnknVoVwjIcUlh6Z_5blzHsWM3bmrfoDvtuVmb4uqvcJDGYLc3SzB9amW7q8HpSr90RNsmWdLlBWSogS_tuLnYyi7UFVL-I9G0eMp5SoYuxcMBLN68Auhq3ae5cm8_hWjIwM5TUYlI32vGvc5uo" alt="Brushed brass watering can nourishing indoor terracotta planter" class="w-full h-full object-cover" data-stitch-original-src="be2cdd1b0d7d6346===../../images/journal_watering.jpg">
+        </div>
+      </div>
+
+      <div id="journal-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"></div>
+    </main>
+
+    <footer class="bg-charcoal text-warm-ivory py-14 border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 flex flex-col md:flex-row justify-between gap-6">
+        <div><span class="font-display text-headline-md tracking-widest uppercase">VÉRA</span><p class="font-body text-body-sm text-sand-beige mt-1">Bring Nature Home.</p></div>
+        <p class="font-body text-body-sm text-warm-ivory/60">© 2026 VÉRA Botanical</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Article Reader Modal -->
+  <dialog id="article-modal" aria-labelledby="art-title" class="bg-light-surface text-light-on-surface border border-light-outline-variant rounded w-full max-w-2xl p-6 md:p-8 m-auto backdrop:bg-charcoal/50">
+    <div class="flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-4 border-b border-light-outline-variant pb-4">
+        <div>
+          <span id="art-meta" class="font-label text-label-sm uppercase text-light-on-surface-variant">Guide</span>
+          <h2 id="art-title" class="font-headline text-headline-md text-light-on-surface mt-1">Article Title</h2>
+        </div>
+        <button id="btn-close-art" type="button" aria-label="Close article" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="art-body" class="font-body text-body-md text-light-on-surface-variant flex flex-col gap-4 leading-relaxed"></div>
+    </div>
+  </dialog>
+
+  <script data-stitch-original-script="be2cdd1b0d7d6346===../../images/journal_watering.jpg|||dc25cd44be0f8cfa===../../images/plant_snake.jpg|||52b2aabfb06d6fb9===../../images/hero_living_room.jpg|||6aee6dd20ba86944===../../images/cat_planters.jpg|||1134f6a5e7578c45===../../images/plant_calathea.jpg|||181ff57109c7948b===../../images/space_balcony.jpg|||bb3b1bf150e5c3f1===../../images/styling_inspiration_1.jpg">
+    (function () {
+      const ARTICLES = [
+        { title: 'Indoor Plant Watering Guide', time: '5 MIN READ', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCFGz2QDOP9vqyCmyStEBVOF6JSkhuqntJmDrOJUgPpzmJ1SPIon9IExNYY-nJlX8iqUu5EB8qQ_0NuGROv7k3uddo1VilbE1NzXRDtWnknVoVwjIcUlh6Z_5blzHsWM3bmrfoDvtuVmb4uqvcJDGYLc3SzB9amW7q8HpSr90RNsmWdLlBWSogS_tuLnYyi7UFVL-I9G0eMp5SoYuxcMBLN68Auhq3ae5cm8_hWjIwM5TUYlI32vGvc5uo', summary: 'Learn to read soil moisture by touch rather than following rigid calendar schedules.', body: 'Most indoor plants suffer from overwatering rather than drought. Always test the top 4cm of potting mix with your finger: water thoroughly until it drains from the base, then empty the saucer after 15 minutes.' },
+        { title: 'Best Indoor Plants for Beginners', time: '6 MIN READ', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBtk5GwuWn5GTPLDbTFItCAkSGEN7rF-_yyJmTI9F-tkjVD0ICS6cpmkVQxvOeHBxFEd-qRZZIz6IzbjBl7FyPoSfalzLPT1ugB7QUoubnChVFfc7JOth66GCkkkD8jh2NoK2PzSsj_L_ldVZE0ZxO6mzs0baRz5ndZhN8GKIuXpT-jKecYzyScZd1jcHkWyfeZzOdpnQfwFD3R6qE8tO_xFLIJMBJAJZNvD6BKVMR8oaH05x8M', summary: 'Five forgiving architectural specimens—including Snake Plant, ZZ Plant, and Pothos.', body: 'Start with resilient species adapted to variable indoor humidity. Snake Plant, ZZ Plant, Pothos, Spider Plant, and Peace Lily communicate clearly when they need attention and recover quickly.' },
+        { title: 'Understanding Indirect Sunlight', time: '4 MIN READ', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCY4NV1h6S4KTS1yCDfKv7RxcfXO3Jim5sV453B23tj0FNQDlSg_kN52PccWec76HL2A489K16IZDaPx7axOkA98CxbhkzttXZYhQ5AW3F_pQoCmHLc27AY05l4RjD3Yk5GwT_vMlo4yEo6fLmi-UvNU9jOTYSfoPOtO34zi_0H7fqMBlZ3AVSs_Pb1VYNtNykDwj7ZXmBvwXOAHrzEJfx8fe4qD-4fYY9Xv2wtshUqaUSWeLGedtrZxbzE', summary: 'How window orientation, sheer curtains, and distance shape leaf vitality.', body: 'Bright indirect light means your plant can see a wide patch of sky without harsh midday sunbeams scorching its foliage. South- and west-facing rooms benefit from sheer linen drapery.' },
+        { title: 'How to Repot Indoor Plants', time: '5 MIN READ', img: 'https://lh3.googleusercontent.com/aida/ALJJyrATWZDH5WElgkmkKeEijLrLs9iRh3Og7GoQjt08oVR129Kx0soeTQ-g1n_9c2F8mGk9aUTdUkgcriT4xaG0uabIF-On6v4Zj5h6tX-S43Wxak_WlL1wgEb_d-lSBe0kYyKw_nPuz5uv-ljwgk9Z8tTvl8pB_zSgQEte24SUkvE0jhajqQop1zAOPfouRHz4DycwuodW3YolhIdo0Dyk5mTMLYwxQXCBlfeA6GxOVtV4xpLguLJHkg', summary: 'When to step up a vessel size, refresh organic substrate, and protect delicate roots.', body: 'Repot in spring when roots begin circling the drainage holes. Choose a pot only 3–5cm wider than the current vessel, and use an aerated bark-and-perlite potting mix.' },
+        { title: 'Common Plant Problems', time: '6 MIN READ', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCnvjD0bwSvVH7lUaFhR9FKQlFv2oF0P2fPOvouNrZobTnsO32GPhAXQky9exzqJpm9Oli42XBvkw679G8i0H7kTG-Tj5kUfW04ZafWDE-Ms__N0ADtyit39gxL4OczaFjT3Pe38tHR3nnWwus4tJXS76aPo6kuf-W0aiShO2YnjjwzmOF2k23SCFiRAoZ4z6JpFI7KJuoe2p3SHYvYNq55D-KQIwCBThnlrv_WvDafro1UEkpDqbtC', summary: 'Diagnosing yellowing leaves, crisp brown tips, and low-humidity stress calmly.', body: 'Yellow lower leaves often signal excess moisture; crisp brown margins point to dry indoor air or mineral buildup. Flushing the soil with filtered water and grouping plants helps restore balance.' },
+        { title: 'Seasonal Plant Care', time: '4 MIN READ', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBqCPuDE_zrshOQuSiBXxscw4SU9kopS3LTD_KI3aTx5ihFmOlTs2I3-v-NKeuaxb1UPmDRtJ6tpcmKkOvjmJY46WuSJZJV1h2BDrgnx6_U_gNrLVvlCFChoL3YXqxpyBQwh_oI4bzVNkpLgNsU3RI-V7diakJ5wD7r2k4RMNTpd6EjIUGHY7U86felZ480mBcfw0aE1PjX-4TVQ2hY48mFOQUsWqvNOG37KespQhsmREsBseY-XHEF', summary: 'Adjusting watering, misting, and feeding as daylight shifts from summer to winter.', body: 'In winter, shorter days slow growth—reduce watering by half and pause liquid plant food until early spring brings longer morning light.' },
+        { title: 'Indoor Plant Styling Ideas', time: '5 MIN READ', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDYyfbF3KMp7TgBMF1U3-ybNxKjaAiE2j02AEJRsal22sprmnoAVxbV9Hj8Db-FLHYB4KT65KkzscPFkE2kTrokqOM6nJRfVom07EkOaftNHXy-QWBTiXPF8r6arpzpTYZScKkm7JQOTcp5F8hy8gaxhLijyn4bEmmQErn70uwWuJkELp2JyrS1oBdSpx0QjZqfZjoj_Pmw6LlXEL4d3-vfgRvqY6IQjtTEjKofeURtalL5wA8f75NzsePS3BMNiuo', summary: 'Composing height, leaf texture, and stoneware finishes across modern rooms.', body: 'Pair one tall focal specimen with a medium sculptural leaf and a trailing vine on a walnut stand. Repeat vessel tones—Warm Ivory, Sand Beige, and Terracotta—to keep the room serene.' }
+      ];
+
+      const grid = document.getElementById('journal-grid');
+      const modal = document.getElementById('article-modal');
+
+      grid.innerHTML = ARTICLES.map((a, idx) => `
+        <article class="bg-light-surface-container-low border border-light-outline-variant rounded overflow-hidden flex flex-col h-full">
+          <div class="aspect-[4/3] bg-light-surface-container overflow-hidden">
+            <img src="${a.img}" alt="${a.title}" class="w-full h-full object-cover">
+          </div>
+          <div class="p-6 flex flex-col gap-3 flex-1 justify-between">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant">${a.time}</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface">${a.title}</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">${a.summary}</p>
+            </div>
+            <button type="button" data-idx="${idx}" class="read-btn self-start font-label text-label-md uppercase text-light-primary hover:underline underline-offset-4 pt-2">Read Guide</button>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.read-btn').forEach(btn => btn.addEventListener('click', () => {
+        const a = ARTICLES[Number(btn.dataset.idx)];
+        document.getElementById('art-meta').textContent = a.time;
+        document.getElementById('art-title').textContent = a.title;
+        document.getElementById('art-body').innerHTML = `<p>${a.summary}</p><p>${a.body}</p>`;
+        modal.showModal();
+      }));
+      document.getElementById('btn-close-art').addEventListener('click', () => modal.close());
+    })();
+  </script>
+
+
+</body></html>

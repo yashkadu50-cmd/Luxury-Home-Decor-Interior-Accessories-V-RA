@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enquiry Bag — VÉRA Botanical</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="252cdc2d90996f2f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F6F3ED',
+        'sage-green': '#A8B5A0',
+        'forest-green': '#34483A',
+        'sand-beige': '#DED3C3',
+        'earth-brown': '#88735E',
+        'charcoal': '#282B27',
+        'success': '#2E5A3C',
+        'warning': '#94662D',
+        'error': '#A33B2E',
+        'on-error': '#FFFFFF',
+        'light-primary': '#34483A',
+        'light-on-primary': '#F6F3ED',
+        'light-secondary': '#A8B5A0',
+        'light-on-secondary': '#282B27',
+        'light-tertiary': '#88735E',
+        'light-on-tertiary': '#FFFFFE',
+        'light-surface': '#F6F3ED',
+        'light-on-surface': '#282B27',
+        'light-on-surface-variant': '#5A5248',
+        'light-surface-container-low': '#FAF8F4',
+        'light-surface-container': '#EDE7DC',
+        'light-surface-container-high': '#DED3C3',
+        'light-outline': '#88735E',
+        'light-outline-variant': '#DED3C3',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.35px', fontWeight: '400' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'image-hover': '600ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'image-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 bg-light-surface/95 border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between gap-6">
+        <a href="../vera-homepage/VeraHomepage.html" class="font-display text-headline-md tracking-widest text-light-on-surface uppercase">VÉRA</a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-8">
+          <a href="../vera-homepage/VeraHomepage.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary">Home</a>
+          <a href="../vera-catalogue/VeraCatalogue.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary">Shop Plants</a>
+          <a href="../vera-collections/VeraCollections.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary">Collections</a>
+          <a href="../vera-journal/VeraJournal.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary">Plant Care</a>
+          <a href="../vera-about-b2b/VeraAboutB2B.html" class="font-label text-label-md uppercase text-light-on-surface-variant hover:text-light-primary">Our Story</a>
+        </nav>
+        <a href="../vera-catalogue/VeraCatalogue.html" class="font-label text-label-md uppercase text-light-primary hover:underline underline-offset-4">Continue Browsing</a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl mx-auto w-full px-5 md:px-8 py-12 md:py-16">
+      <div class="flex flex-col gap-2 pb-8 border-b border-light-outline-variant mb-10">
+        <span class="font-label text-label-md uppercase text-light-on-surface-variant">Bespoke Consultation · No Online Payment</span>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">Enquiry Bag</h1>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Selected Products -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Selected Plants &amp; Vessels</h2>
+          <div id="bag-items" class="flex flex-col gap-4"></div>
+        </div>
+
+        <!-- Consolidated Enquiry Form -->
+        <div class="lg:col-span-5 bg-light-surface-container-low border border-light-outline-variant rounded p-6 md:p-8">
+          <form id="full-enquiry-form" class="flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-light-on-surface">Submit Consolidated Enquiry</h2>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm uppercase text-light-on-surface">Full Name *</span>
+              <input id="f-name" type="text" required placeholder="Your full name" class="px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm uppercase text-light-on-surface">Email *</span>
+              <input id="f-email" type="email" required placeholder="you@example.com" class="px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md">
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase text-light-on-surface">Phone / WhatsApp *</span>
+                <input id="f-phone" type="tel" required placeholder="+1 555 0140" class="px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase text-light-on-surface">City *</span>
+                <input id="f-city" type="text" required placeholder="City" class="px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md">
+              </label>
+            </div>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm uppercase text-light-on-surface">Enquiry Type</span>
+              <select id="f-type" class="px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md">
+                <option value="Personal Home">Personal Home</option>
+                <option value="Balcony Garden">Balcony Garden</option>
+                <option value="Interior Design Project">Interior Design Project</option>
+                <option value="Office / Commercial Space">Office / Commercial Space</option>
+                <option value="Hotel / Hospitality">Hotel / Hospitality</option>
+                <option value="Bulk Plant Enquiry">Bulk Plant Enquiry</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm uppercase text-light-on-surface">Additional Requirements</span>
+              <textarea id="f-req" rows="3" placeholder="Light exposure, preferred planter finishes, delivery timeline..." class="px-4 py-2.5 rounded bg-light-surface border border-light-outline-variant text-body-md"></textarea>
+            </label>
+            <button type="submit" class="w-full py-3.5 px-6 rounded bg-light-primary text-light-on-primary font-label text-label-lg uppercase hover:bg-charcoal transition-colors">
+              Send Enquiry to Botanical Team
+            </button>
+          </form>
+
+          <div id="full-confirmation" hidden class="flex flex-col gap-3 text-center py-6">
+            <span class="material-symbols-outlined text-headline-lg text-success mx-auto" aria-hidden="true">check_circle</span>
+            <h3 class="font-display text-headline-sm uppercase text-light-on-surface">THANK YOU FOR GROWING WITH VÉRA.</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Your enquiry has reached our botanical team. We&#39;ll get in touch shortly.</p>
+            <p id="full-ref" class="font-label text-label-sm text-light-primary"></p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-charcoal text-warm-ivory py-14 border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 flex flex-col md:flex-row justify-between gap-6">
+        <div><span class="font-display text-headline-md tracking-widest uppercase">VÉRA</span><p class="font-body text-body-sm text-sand-beige mt-1">Bring Nature Home.</p></div>
+        <p class="font-body text-body-sm text-warm-ivory/60">© 2026 VÉRA Botanical</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let bag = [];
+      try { bag = JSON.parse(localStorage.getItem('vera_bag') || '[]'); } catch (e) {}
+      if (!bag.length) {
+        bag = [
+          { name: 'Monstera Deliciosa', price: '$95', variant: '24cm Sand Ceramic', qty: 1, note: 'Bright living room corner' },
+          { name: 'Ceramic Pots', price: '$55', variant: 'Warm Ivory Matte', qty: 2, note: '' }
+        ];
+      }
+
+      const listEl = document.getElementById('bag-items');
+      function save() { try { localStorage.setItem('vera_bag', JSON.stringify(bag)); } catch (e) {} }
+
+      function render() {
+        if (!bag.length) {
+          listEl.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant py-6">Your Enquiry Bag is empty. Browse our catalogue to add specimens.</p>';
+          return;
+        }
+        listEl.innerHTML = bag.map((item, idx) => `
+          <div class="p-5 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-title-lg text-light-on-surface">${item.name}</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">${item.variant || 'Standard'} · ${item.price}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-idx="${idx}" class="dec w-8 h-8 rounded border border-light-outline-variant">-</button>
+                <span class="font-body text-body-md tabular-nums px-1">${item.qty}</span>
+                <button type="button" data-idx="${idx}" class="inc w-8 h-8 rounded border border-light-outline-variant">+</button>
+              </div>
+            </div>
+            <input type="text" data-idx="${idx}" value="${item.note || ''}" placeholder="Add note for this item..." class="item-note w-full px-3 py-2 rounded bg-light-surface border border-light-outline-variant text-body-sm">
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('.dec').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.dataset.idx);
+          if (bag[i].qty > 1) bag[i].qty--; else bag.splice(i, 1);
+          save(); render();
+        }));
+        listEl.querySelectorAll('.inc').forEach(b => b.addEventListener('click', () => {
+          bag[Number(b.dataset.idx)].qty++;
+          save(); render();
+        }));
+        listEl.querySelectorAll('.item-note').forEach(inp => inp.addEventListener('input', () => {
+          bag[Number(inp.dataset.idx)].note = inp.value;
+          save();
+        }));
+      }
+
+      document.getElementById('full-enquiry-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('full-ref').textContent = 'REFERENCE: VERA-' + Math.floor(100000 + Math.random() * 900000);
+        document.getElementById('full-enquiry-form').hidden = true;
+        document.getElementById('full-confirmation').hidden = false;
+        bag = []; save(); render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

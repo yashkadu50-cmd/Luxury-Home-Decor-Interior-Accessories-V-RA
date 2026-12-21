@@ -1,0 +1,46 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/home",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalogue",
+      "destination": "/collections",
+      "statusCode": 301
+    },
+    {
+      "source": "/catalogue/:path*",
+      "destination": "/collections",
+      "statusCode": 301
+    },
+    {
+      "source": "/collections/all",
+      "destination": "/collections",
+      "statusCode": 301
+    },
+    {
+      "source": "/story",
+      "destination": "/about",
+      "statusCode": 301
+    },
+    {
+      "source": "/enquiry",
+      "destination": "/enquiry-cart",
+      "statusCode": 301
+    },
+    {
+      "source": "/discovery",
+      "destination": "/shop-by-space",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/|src/|favicon\\.ico|robots\\.txt|sitemap\\.xml).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

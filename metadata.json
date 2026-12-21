@@ -1,0 +1,6 @@
+{
+  "name": "VÉRA Botanical",
+  "description": "Botanical lifestyle showroom — thoughtfully curated indoor plants, architectural planters, living terrariums, and bespoke plant styling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
