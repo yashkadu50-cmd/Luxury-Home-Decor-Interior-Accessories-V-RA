@@ -23,6 +23,10 @@ export default defineConfig(() => {
         name: 'sync-canonical-html',
         transformIndexHtml(html: string): string {
           return html
+            .replaceAll(
+              'https://ais-pre-kjibcy4nn6pjlqjxv335vy-310044939939.asia-southeast1.run.app',
+              siteOrigin
+            )
             .replace(
               /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
               `<link rel="canonical" href="${siteOrigin}/" />`

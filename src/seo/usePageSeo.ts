@@ -87,57 +87,60 @@ function buildProductSchema(
   origin: string
 ): Record<string, unknown> | null {
   if (!product) return null;
+  const graph: Record<string, unknown>[] = [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Collections',
+          item: `${origin}/collections`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: product.cat,
+          item: `${origin}${getCatalogueHref(product.cat)}`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 4,
+          name: product.name,
+          item: pageUrl,
+        },
+      ],
+    },
+  ];
+
+  // Emit Product schema only when a concrete offer price exists so Google Rich
+  // Results does not flag missing offers/review/aggregateRating on quote items.
+  if (product.numericPrice !== null) {
+    graph.unshift({
+      '@type': 'Product',
+      name: product.name,
+      category: product.cat,
+      description: product.desc,
+      image: `${origin}/og-image.png`,
+      url: pageUrl,
+      brand: {
+        '@type': 'Brand',
+        name: SITE_NAME,
+      },
+      offers: {
+        '@type': 'Offer',
+        price: product.numericPrice,
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+        url: pageUrl,
+      },
+    });
+  }
+
   return {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Product',
-        name: product.name,
-        category: product.cat,
-        description: product.desc,
-        image: product.img,
-        url: pageUrl,
-        brand: {
-          '@type': 'Brand',
-          name: SITE_NAME,
-        },
-        ...(product.numericPrice !== null
-          ? {
-              offers: {
-                '@type': 'Offer',
-                price: product.numericPrice,
-                priceCurrency: 'USD',
-                availability: 'https://schema.org/InStock',
-                url: pageUrl,
-              },
-            }
-          : {}),
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Collections',
-            item: `${origin}/collections`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: product.cat,
-            item: `${origin}${getCatalogueHref(product.cat)}`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 4,
-            name: product.name,
-            item: pageUrl,
-          },
-        ],
-      },
-    ],
+    '@graph': graph,
   };
 }
 
@@ -153,7 +156,7 @@ function buildArticleSchema(
       headline: article.title,
       description: article.seoDescription,
       articleSection: article.category,
-      image: article.img,
+      image: [`${origin}/og-image.png`],
       mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': pageUrl,
@@ -161,10 +164,18 @@ function buildArticleSchema(
       author: {
         '@type': 'Organization',
         name: SITE_NAME,
+        url: `${origin}/`,
       },
       publisher: {
         '@type': 'Organization',
         name: SITE_NAME,
+        url: `${origin}/`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${origin}/logo.png`,
+          width: 512,
+          height: 512,
+        },
       },
     },
     {
@@ -277,6 +288,9 @@ export function usePageSeo(
       isMissingEntity ? NOINDEX_ROBOTS_CONTENT : INDEXABLE_ROBOTS_CONTENT
     );
 
+    const ogImageUrl = `${origin}/og-image.png`;
+    const ogImageAlt = `${seo.title} — ${SITE_NAME}`;
+
     // OpenGraph metadata
     upsertMetaTag('meta[property="og:type"]', { property: 'og:type' }, seo.ogType ?? 'website');
     upsertMetaTag('meta[property="og:site_name"]', { property: 'og:site_name' }, SITE_NAME);
@@ -287,6 +301,11 @@ export function usePageSeo(
       seo.description
     );
     upsertMetaTag('meta[property="og:url"]', { property: 'og:url' }, pageUrl);
+    upsertMetaTag('meta[property="og:image"]', { property: 'og:image' }, ogImageUrl);
+    upsertMetaTag('meta[property="og:image:type"]', { property: 'og:image:type' }, 'image/png');
+    upsertMetaTag('meta[property="og:image:width"]', { property: 'og:image:width' }, '1200');
+    upsertMetaTag('meta[property="og:image:height"]', { property: 'og:image:height' }, '630');
+    upsertMetaTag('meta[property="og:image:alt"]', { property: 'og:image:alt' }, ogImageAlt);
 
     // Twitter Card metadata
     upsertMetaTag('meta[name="twitter:card"]', { name: 'twitter:card' }, 'summary_large_image');
@@ -296,6 +315,8 @@ export function usePageSeo(
       { name: 'twitter:description' },
       seo.description
     );
+    upsertMetaTag('meta[name="twitter:image"]', { name: 'twitter:image' }, ogImageUrl);
+    upsertMetaTag('meta[name="twitter:image:alt"]', { name: 'twitter:image:alt' }, ogImageAlt);
 
     upsertCanonicalLink(pageUrl);
     upsertJsonLd(
