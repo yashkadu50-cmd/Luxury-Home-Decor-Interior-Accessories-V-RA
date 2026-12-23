@@ -148,7 +148,30 @@ export const JournalArticlePage: React.FC<JournalArticlePageProps> = ({
               •
             </span>
             <span>{article.time}</span>
+            {article.dateModified && (
+              <>
+                <span aria-hidden="true" className="text-light-outline">
+                  •
+                </span>
+                <span>
+                  Updated{' '}
+                  <time dateTime={article.dateModified}>
+                    {new Date(`${article.dateModified}T00:00:00Z`).toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                      timeZone: 'UTC',
+                    })}
+                  </time>
+                </span>
+              </>
+            )}
           </div>
+          {article.datePublished && (
+            <time dateTime={article.datePublished} className="sr-only">
+              Published {article.datePublished}
+            </time>
+          )}
           <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface text-balance">
             {article.title}
           </h1>

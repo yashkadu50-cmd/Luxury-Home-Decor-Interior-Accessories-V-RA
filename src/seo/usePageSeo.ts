@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ROUTE_FAQS } from '../data/faqData';
+import { ALL_PRODUCTS, COLLECTIONS } from '../data/veraData';
 import { FaqItem, JournalArticleFull, Product, RouteId } from '../types';
 import { buildCatalogueSeo, buildProductSeo, PAGE_SEO, SITE_NAME } from './seoConfig';
 import {
@@ -33,6 +34,10 @@ function upsertMetaTag(
     document.head.appendChild(tag);
   }
   tag.setAttribute('content', content);
+}
+
+function removeMetaTag(selector: string): void {
+  document.head.querySelectorAll(selector).forEach((el) => el.remove());
 }
 
 function upsertCanonicalLink(href: string): void {
@@ -144,6 +149,107 @@ function buildProductSchema(
   };
 }
 
+function buildItemListSchema(
+  route: RouteId,
+  catalogueSlug: string | null,
+  pageTitle: string,
+  pageUrl: string,
+  origin: string
+): Record<string, unknown> | null {
+  if (route !== 'catalogue' && route !== 'collections' && route !== 'discovery') {
+    return null;
+  }
+
+  let items: { name: string; url: string }[] = [];
+  let breadcrumbName = 'Collections';
+
+  if (route === 'collections') {
+    breadcrumbName = 'Botanical Collections';
+    items = COLLECTIONS.map((col) => ({
+      name: col.title,
+      url: `${origin}${getCatalogueHref('All', col.id)}`,
+    }));
+  } else if (route === 'discovery') {
+    breadcrumbName = 'Shop by Space';
+    items = ALL_PRODUCTS.slice(0, 12).map((p) => ({
+      name: p.name,
+      url: `${origin}${getProductHref(p.id)}`,
+    }));
+  } else {
+    const resolved = resolveCatalogueSlug(catalogueSlug);
+    let products: Product[] = ALL_PRODUCTS;
+    if (resolved.curatedView) {
+      breadcrumbName = resolved.curatedView.label;
+      if (resolved.curatedView.kind === 'space' && resolved.curatedView.spaceName) {
+        products = ALL_PRODUCTS.filter((p) => p.spaces.includes(resolved.curatedView!.spaceName!));
+      } else {
+        products = ALL_PRODUCTS.filter(
+          (p) => p.lightLevel === 'Bright' || p.lightLevel === 'Medium' || p.cat === 'Accessories'
+        );
+      }
+    } else if (resolved.category !== 'All') {
+      breadcrumbName = resolved.category;
+      products = ALL_PRODUCTS.filter((p) => p.cat === resolved.category);
+    } else if (resolved.collectionId) {
+      const col = COLLECTIONS.find((c) => c.id === resolved.collectionId);
+      if (col) breadcrumbName = col.title;
+      products = ALL_PRODUCTS.filter((p) => p.collections.includes(resolved.collectionId!));
+    }
+    if (products.length === 0) products = ALL_PRODUCTS.slice(0, 8);
+    items = products.map((p) => ({
+      name: p.name,
+      url: `${origin}${getProductHref(p.id)}`,
+    }));
+  }
+
+  const breadcrumbs: Record<string, unknown>[] = [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+  ];
+  if (route === 'catalogue' && catalogueSlug) {
+    breadcrumbs.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Collections',
+      item: `${origin}/collections`,
+    });
+    breadcrumbs.push({
+      '@type': 'ListItem',
+      position: 3,
+      name: breadcrumbName,
+      item: pageUrl,
+    });
+  } else {
+    breadcrumbs.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: breadcrumbName,
+      item: pageUrl,
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ItemList',
+        name: pageTitle,
+        url: pageUrl,
+        numberOfItems: items.length,
+        itemListElement: items.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          url: item.url,
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs,
+      },
+    ],
+  };
+}
+
 function buildArticleSchema(
   article: JournalArticleFull | null | undefined,
   pageUrl: string,
@@ -157,6 +263,8 @@ function buildArticleSchema(
       description: article.seoDescription,
       articleSection: article.category,
       image: [`${origin}/og-image.png`],
+      ...(article.datePublished ? { datePublished: article.datePublished } : {}),
+      ...(article.dateModified ? { dateModified: article.dateModified } : {}),
       mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': pageUrl,
@@ -318,10 +426,34 @@ export function usePageSeo(
     upsertMetaTag('meta[name="twitter:image"]', { name: 'twitter:image' }, ogImageUrl);
     upsertMetaTag('meta[name="twitter:image:alt"]', { name: 'twitter:image:alt' }, ogImageAlt);
 
+    if (route === 'journal-article' && activeArticle) {
+      if (activeArticle.datePublished) {
+        upsertMetaTag(
+          'meta[property="article:published_time"]',
+          { property: 'article:published_time' },
+          activeArticle.datePublished
+        );
+      }
+      if (activeArticle.dateModified) {
+        upsertMetaTag(
+          'meta[property="article:modified_time"]',
+          { property: 'article:modified_time' },
+          activeArticle.dateModified
+        );
+      }
+    } else {
+      removeMetaTag('meta[property="article:published_time"]');
+      removeMetaTag('meta[property="article:modified_time"]');
+    }
+
     upsertCanonicalLink(pageUrl);
     upsertJsonLd(
       'vera-faq-jsonld',
       route === 'journal-article' ? null : buildFaqSchema(ROUTE_FAQS[route])
+    );
+    upsertJsonLd(
+      'vera-itemlist-jsonld',
+      buildItemListSchema(route, canonicalCatalogueSlug, seo.title, pageUrl, origin)
     );
     upsertJsonLd(
       'vera-product-jsonld',

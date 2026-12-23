@@ -110,6 +110,8 @@ export interface JournalArticleFull extends JournalArticle {
   faqs: FaqItem[];
   relatedProductIds: string[];
   relatedArticleSlugs: string[];
+  datePublished?: string;
+  dateModified?: string;
 }
 
 export interface FaqItem {

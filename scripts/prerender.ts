@@ -43,7 +43,42 @@ interface PrerenderRoute {
   description: string;
   ogType: 'website' | 'article' | 'product';
   bodyHtml: string;
+  extraMeta?: { property: string; content: string }[];
   extraSchemas: { id: string; data: Record<string, unknown> }[];
+}
+
+function buildItemListGraph(
+  name: string,
+  pageUrl: string,
+  items: { name: string; url: string }[],
+  breadcrumbs: { name: string; item: string }[]
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'ItemList',
+        name,
+        url: pageUrl,
+        numberOfItems: items.length,
+        itemListElement: items.map((entry, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: entry.name,
+          url: entry.url,
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((b, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: b.name,
+          item: b.item,
+        })),
+      },
+    ],
+  };
 }
 
 function escapeHtml(value: string): string {
@@ -272,7 +307,21 @@ function buildStaticRoutes(origin: string): PrerenderRoute[] {
       ${renderProductList(ALL_PRODUCTS, 'Complete VÉRA Catalogue')}
       ${renderFaqSection('Catalogue & Pairing Questions', CATALOGUE_FAQS)}
     `),
-    extraSchemas: catFaqSchema ? [{ id: 'vera-faq-jsonld', data: catFaqSchema }] : [],
+    extraSchemas: [
+      ...(catFaqSchema ? [{ id: 'vera-faq-jsonld', data: catFaqSchema }] : []),
+      {
+        id: 'vera-itemlist-jsonld',
+        data: buildItemListGraph(
+          PAGE_SEO.catalogue.title,
+          `${origin}/collections`,
+          ALL_PRODUCTS.map((p) => ({ name: p.name, url: `${origin}${getProductHref(p.id)}` })),
+          [
+            { name: 'Home', item: `${origin}/` },
+            { name: 'Collections', item: `${origin}/collections` },
+          ]
+        ),
+      },
+    ],
   });
 
   // 3. Botanical Collections (/botanical-collections)
@@ -298,7 +347,23 @@ function buildStaticRoutes(origin: string): PrerenderRoute[] {
         <p>Browse our <a href="/collections">full home décor catalogue</a>, discover plant pairings on <a href="/shop-by-space">Shop by Space</a>, or read styling advice in the <a href="/journal">Plant Care Journal</a>.</p>
       </section>
     `),
-    extraSchemas: [],
+    extraSchemas: [
+      {
+        id: 'vera-itemlist-jsonld',
+        data: buildItemListGraph(
+          PAGE_SEO.collections.title,
+          `${origin}/botanical-collections`,
+          COLLECTIONS.map((col) => ({
+            name: col.title,
+            url: `${origin}${getCatalogueHref('All', col.id)}`,
+          })),
+          [
+            { name: 'Home', item: `${origin}/` },
+            { name: 'Botanical Collections', item: `${origin}/botanical-collections` },
+          ]
+        ),
+      },
+    ],
   });
 
   // 4. Shop by Space (/shop-by-space)
@@ -328,7 +393,24 @@ function buildStaticRoutes(origin: string): PrerenderRoute[] {
       ${renderProductList(ALL_PRODUCTS.slice(0, 12), 'Popular Room-Matched Selections')}
       ${renderFaqSection('Lighting & Space Selection FAQs', DISCOVERY_FAQS)}
     `),
-    extraSchemas: discFaqSchema ? [{ id: 'vera-faq-jsonld', data: discFaqSchema }] : [],
+    extraSchemas: [
+      ...(discFaqSchema ? [{ id: 'vera-faq-jsonld', data: discFaqSchema }] : []),
+      {
+        id: 'vera-itemlist-jsonld',
+        data: buildItemListGraph(
+          PAGE_SEO.discovery.title,
+          `${origin}/shop-by-space`,
+          ALL_PRODUCTS.slice(0, 12).map((p) => ({
+            name: p.name,
+            url: `${origin}${getProductHref(p.id)}`,
+          })),
+          [
+            { name: 'Home', item: `${origin}/` },
+            { name: 'Shop by Space', item: `${origin}/shop-by-space` },
+          ]
+        ),
+      },
+    ],
   });
 
   // 5. Journal Index (/journal)
@@ -499,7 +581,22 @@ function buildStaticRoutes(origin: string): PrerenderRoute[] {
         </section>
         ${renderFaqSection('Collection & Styling Questions', CATALOGUE_FAQS)}
       `),
-      extraSchemas: catFaqSchema ? [{ id: 'vera-faq-jsonld', data: catFaqSchema }] : [],
+      extraSchemas: [
+        ...(catFaqSchema ? [{ id: 'vera-faq-jsonld', data: catFaqSchema }] : []),
+        {
+          id: 'vera-itemlist-jsonld',
+          data: buildItemListGraph(
+            heading,
+            `${origin}/collections/${slug}`,
+            items.map((p) => ({ name: p.name, url: `${origin}${getProductHref(p.id)}` })),
+            [
+              { name: 'Home', item: `${origin}/` },
+              { name: 'Collections', item: `${origin}/collections` },
+              { name: heading, item: `${origin}/collections/${slug}` },
+            ]
+          ),
+        },
+      ],
     });
   }
 
@@ -545,6 +642,8 @@ function buildStaticRoutes(origin: string): PrerenderRoute[] {
         description: article.seoDescription,
         articleSection: article.category,
         image: [`${origin}/og-image.png`],
+        ...(article.datePublished ? { datePublished: article.datePublished } : {}),
+        ...(article.dateModified ? { dateModified: article.dateModified } : {}),
         mainEntityOfPage: {
           '@type': 'WebPage',
           '@id': pageUrl,
@@ -590,16 +689,33 @@ function buildStaticRoutes(origin: string): PrerenderRoute[] {
       });
     }
 
+    const articleExtraMeta: { property: string; content: string }[] = [];
+    if (article.datePublished) {
+      articleExtraMeta.push({ property: 'article:published_time', content: article.datePublished });
+    }
+    if (article.dateModified) {
+      articleExtraMeta.push({ property: 'article:modified_time', content: article.dateModified });
+    }
+
     routes.push({
       path: getJournalHref(article.slug),
       title: article.seoTitle,
       description: article.seoDescription,
       ogType: 'article',
+      extraMeta: articleExtraMeta,
       bodyHtml: wrapDocument(`
         <nav aria-label="Breadcrumb"><a href="/">Home</a> &gt; <a href="/journal">Journal</a> &gt; <span>${escapeHtml(article.title)}</span></nav>
         <article>
           <h1>${escapeHtml(article.title)}</h1>
-          <p>${escapeHtml(article.category)} · ${escapeHtml(article.time)}</p>
+          <p>${escapeHtml(article.category)} · ${escapeHtml(article.time)}${
+            article.datePublished
+              ? ` · Published <time datetime="${escapeHtml(article.datePublished)}">${escapeHtml(article.datePublished)}</time>`
+              : ''
+          }${
+            article.dateModified
+              ? ` · Updated <time datetime="${escapeHtml(article.dateModified)}">${escapeHtml(article.dateModified)}</time>`
+              : ''
+          }</p>
           ${article.intro.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n          ')}
           ${sectionsHtml}
           <section>
@@ -831,7 +947,18 @@ function injectPageIntoTemplate(
     `<meta name="twitter:image:alt" content="${escapedAlt}" />`
   );
 
-  // Inject route-specific valid JSON-LD schemas (FAQPage / Product / Article / BreadcrumbList)
+  // Inject article:published_time / article:modified_time meta tags when present
+  if (route.extraMeta && route.extraMeta.length > 0) {
+    const metaTags = route.extraMeta
+      .map(
+        (m) =>
+          `    <meta property="${escapeHtml(m.property)}" content="${escapeHtml(m.content)}" />`
+      )
+      .join('\n');
+    html = html.replace('</head>', `${metaTags}\n  </head>`);
+  }
+
+  // Inject route-specific valid JSON-LD schemas (FAQPage / ItemList / Product / Article / BreadcrumbList)
   const schemaTags = route.extraSchemas
     .map(
       (s) =>
